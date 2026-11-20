@@ -1,0 +1,7 @@
+{
+  "aktualisiert": "2026-11-20T08:00:00.000Z",
+  "angebote": [
+    { "id": "demo:1", "shop": "Demo-Shop", "titel": "Beispiel Akkuschrauber 18V (Demodaten)", "preis": 49.9, "versand": 0, "url": "https://example.com/1", "suchbegriff": "Akkuschrauber", "stand": "2026-11-20T08:00:00.000Z" },
+    { "id": "demo:2", "shop": "Demo-Shop 2", "titel": "Beispiel Akkuschrauber 18V (Demodaten)", "preis": 44.5, "versand": 4.9, "url": "https://example.com/2", "suchbegriff": "Akkuschrauber", "stand": "2026-11-20T08:00:00.000Z" }
+  ]
+}

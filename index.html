@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preisvergleich</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Preisvergleich</h1>
+    <p id="stand" class="muted">Lade Daten …</p>
+  </header>
+
+  <main>
+    <form id="suche" role="search">
+      <input id="q" type="search" placeholder="Artikel suchen, z. B. Akkuschrauber" autocomplete="off" autofocus>
+      <select id="shop" aria-label="Shop filtern"><option value="">Alle Shops</option></select>
+      <select id="sort" aria-label="Sortierung">
+        <option value="gesamt">Gesamtpreis (aufsteigend)</option>
+        <option value="preis">Artikelpreis (aufsteigend)</option>
+        <option value="neu">Zuletzt aktualisiert</option>
+      </select>
+    </form>
+
+    <p id="hinweis" class="muted"></p>
+    <table id="liste" hidden>
+      <thead>
+        <tr><th>Artikel</th><th>Shop</th><th class="num">Preis</th><th class="num">Versand</th><th class="num">Gesamt</th><th>Stand</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

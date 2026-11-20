@@ -1,0 +1,18 @@
+{
+  "feeds": [
+    {
+      "_beispiel": "Eintrag anpassen. Aktiv wird er, sobald das Secret FEED_URL_<NAME> gesetzt ist.",
+      "name": "mediamarkt",
+      "shop": "MediaMarkt",
+      "trenner": ",",
+      "spalten": {
+        "id": "aw_product_id",
+        "titel": "product_name",
+        "preis": "search_price",
+        "versand": "delivery_cost",
+        "url": "aw_deep_link",
+        "ean": "ean"
+      }
+    }
+  ]
+}
