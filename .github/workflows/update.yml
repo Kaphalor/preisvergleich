@@ -5,7 +5,7 @@ on:
     - cron: "17 */3 * * *"   # alle 3 Stunden
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [bau]
 
 permissions:
   contents: write
