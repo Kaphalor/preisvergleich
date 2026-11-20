@@ -25,6 +25,14 @@ Ohne Secrets läuft der Workflow durch, holt aber nichts (die Demodaten verschwi
     node scripts/update.mjs          # Preise holen (Secrets als Umgebungsvariablen)
     python3 -m http.server 8000      # dann http://localhost:8000
 
+## Produktseiten ohne API-Key (Watchlist)
+
+`config/produkte.json` listet einzelne Produktseiten. `scripts/connectors/seiten.mjs` liest den
+Preis per JSON-LD bzw. Meta-Tags (ein normaler GET pro Seite, kein Umgehen von Bot-Schutz).
+Shops mit Bot-Schutz (z. B. Expert4House, Alza.de: HTTP 403) und alle Vergleichsseiten stehen in
+`config/links.json` und erscheinen als Links unter der Tabelle. Von den GitHub-Servern aus kann
+ein Shop trotzdem blocken; dann bleibt der letzte Preis stehen.
+
 ## Weitere Shops
 
 - Weiteren Awin-Shop (z. B. ManoMano): Eintrag in `config/feeds.json` kopieren, Secret

@@ -3,6 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const eur = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 let angebote = [];
+let weitereLinks = [];
 
 function vorVielZeit(iso) {
   const min = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -55,7 +56,7 @@ function render() {
     };
     tr.append(
       tdTitel,
-      zelle(a.shop),
+      zelle(a.shop + (a.verfuegbar === false ? " (nicht lieferbar)" : "") + (a.richtwert ? " (Richtwert)" : "")),
       zelle(eur.format(a.preis), "num"),
       zelle(a.versand == null ? "?" : a.versand === 0 ? "kostenlos" : eur.format(a.versand), "num"),
       zelle(eur.format(gesamt(a)), "num"),
@@ -63,6 +64,23 @@ function render() {
     );
     tbody.append(tr);
   }
+
+  // Weitere Quellen (nicht automatisch abrufbar), gefiltert nach Suchtext
+  const ul = document.querySelector("#links ul");
+  ul.replaceChildren();
+  const linkTreffer = weitereLinks.filter((l) => woerter.length && woerter.every((w) => l.suchbegriff.toLowerCase().includes(w) || l.name.toLowerCase().includes(w)));
+  for (const l of linkTreffer) {
+    if (!/^https?:\/\//i.test(l.url)) continue;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.textContent = l.name;
+    a.href = l.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    li.append(a);
+    ul.append(li);
+  }
+  $("links").hidden = linkTreffer.length === 0;
 
   $("liste").hidden = treffer.length === 0;
   $("hinweis").textContent = treffer.length
@@ -83,6 +101,11 @@ async function init() {
   } catch (e) {
     $("stand").textContent = "Daten konnten nicht geladen werden (data/preise.json). Seite über einen Webserver öffnen, nicht per file://.";
   }
+  try {
+    const res = await fetch("config/links.json", { cache: "no-cache" });
+    if (res.ok) weitereLinks = (await res.json()).links ?? [];
+  } catch { /* Links sind optional */ }
+  $("q").value = new URLSearchParams(location.search).get("q") ?? "";
   render();
 }
 

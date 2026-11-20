@@ -1,0 +1,14 @@
+{
+  "_hinweis": "Weitere Anbieter, die nicht automatisch abgerufen werden (Bot-Schutz, AGB oder Vergleichsseiten). Werden unter der Tabelle als Links angezeigt.",
+  "links": [
+    { "suchbegriff": "TRV-ZBT", "name": "Expert4House (ca. 34,89 €, Bot-Schutz)", "url": "https://www.expert4house.com/en/smart-thermostats/thermostatic-valves/sonoff-trv-gen2-trv-zbt-smart-zigbee-thermostatic-radiator-valve" },
+    { "suchbegriff": "TRV-ZBT", "name": "Alza.de (ca. 44,90 €, Bot-Schutz)", "url": "https://www.alza.de/sonoff-zigbee-thermostatic-radiator-valve-gen-2-trv-zbt-1-pack-d13542901.htm" },
+    { "suchbegriff": "TRV-ZBT", "name": "Amazon.de (Angebot 1)", "url": "https://www.amazon.de/SONOFF-Heizk%C3%B6rperthermostat-TRV-ZBT-IPS-Bildschirm-Temperaturmessung/dp/B0HBPYZPQL" },
+    { "suchbegriff": "TRV-ZBT", "name": "Amazon.de (Angebot 2)", "url": "https://www.amazon.de/SONOFF-TRV-Gen2-Heizk%C3%B6rperthermostat-kompatibel/dp/B0HNGJP4SR" },
+    { "suchbegriff": "TRV-ZBT", "name": "eBay.de", "url": "https://www.ebay.de/itm/126736453946" },
+    { "suchbegriff": "TRV-ZBT", "name": "Geizhals (Preisvergleich)", "url": "https://geizhals.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html" },
+    { "suchbegriff": "TRV-ZBT", "name": "Heise Preisvergleich", "url": "https://preisvergleich.heise.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html" },
+    { "suchbegriff": "TRV-ZBT", "name": "Sonoff offiziell (US-Shop, USD)", "url": "https://sonoff.tech/en-us/products/sonoff-trv-gen2-zigbee-thermostatic-radiator-valve-trv-zbt" },
+    { "suchbegriff": "TRV-ZBT", "name": "Sonoff.cz (Tschechien, CZK)", "url": "https://www.sonoff.cz/p/sonoff-trv-gen2-zigbee-termostaticka-hlavice" }
+  ]
+}

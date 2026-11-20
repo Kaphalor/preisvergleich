@@ -2,6 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import * as ebay from "./connectors/ebay.mjs";
 import * as feed from "./connectors/feed.mjs";
+import * as seiten from "./connectors/seiten.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(await readFile(new URL("config/suchbegriffe.json", root), "utf8"));
@@ -23,6 +24,10 @@ if (ebay.aktiv()) {
 
 for (const f of await feed.aktiveFeeds()) {
   await versuche(`Feed ${f.name}`, () => feed.ladeFeed(f, cfg.suchbegriffe));
+}
+
+for (const s of await seiten.ladeWatchlist()) {
+  await versuche(`Seite ${s.shop}`, async () => [await seiten.ladeSeite(s)]);
 }
 
 // Alte Daten laden: fällt eine Quelle aus, bleiben deren letzte Angebote (mit altem Stand) erhalten.

@@ -1,0 +1,19 @@
+{
+  "_hinweis": "Produktseiten, deren Preis per JSON-LD/Meta-Tags ausgelesen wird. Nur Shops ohne Bot-Schutz eintragen (Expert4House und Alza.de liefern 403 und stehen deshalb in config/links.json).",
+  "seiten": [
+    {
+      "id": "seite:mediarath:trv-zbt",
+      "shop": "mediarath.de",
+      "titel": "Sonoff TRV Gen2 (TRV-ZBT) Zigbee Heizkörperthermostat",
+      "suchbegriff": "TRV-ZBT",
+      "url": "https://mediarath.de/products/sonoff-trv-zbt-gen2-zigbee-3-0-smart-heizkorperthermostat-regler-radiator-valve"
+    },
+    {
+      "id": "seite:homebrainz:trv-zbt",
+      "shop": "Homebrainz",
+      "titel": "Sonoff TRV Gen2 (TRV-ZBT) Zigbee Heizkörperthermostat",
+      "suchbegriff": "TRV-ZBT",
+      "url": "https://www.homebrainz.de/p/sonoff-trv-gen2-zigbee-thermostatisches-heizkoerperventil-trv-zbt"
+    }
+  ]
+}
