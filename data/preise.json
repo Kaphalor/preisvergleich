@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-12T18:02:51.053Z",
+ "aktualisiert": "2026-12-13T07:32:02.861Z",
  "angebote": [
   {
    "id": "seite:mediarath:trv-zbt",
@@ -10,7 +10,7 @@
    "url": "https://mediarath.de/products/sonoff-trv-zbt-gen2-zigbee-3-0-smart-heizkorperthermostat-regler-radiator-valve",
    "suchbegriff": "TRV-ZBT",
    "verfuegbar": false,
-   "stand": "2026-12-12T18:02:51.053Z"
+   "stand": "2026-12-13T07:32:02.861Z"
   },
   {
    "id": "seite:homebrainz:trv-zbt",
@@ -21,7 +21,7 @@
    "url": "https://www.homebrainz.de/p/sonoff-trv-gen2-zigbee-thermostatisches-heizkoerperventil-trv-zbt",
    "suchbegriff": "TRV-ZBT",
    "verfuegbar": null,
-   "stand": "2026-12-12T18:02:51.053Z"
+   "stand": "2026-12-13T07:32:02.861Z"
   }
  ]
 }
