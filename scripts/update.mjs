@@ -47,6 +47,12 @@ for (const a of neu) {
   const reihe = (verlauf[a.id] ??= []);
   if (reihe.at(-1)?.preis !== a.preis) reihe.push({ t: jetzt, preis: a.preis });
 }
+// Aufräumen: nur Angebote behalten, die noch in preise.json stehen, und je Angebot höchstens 500 Punkte.
+const aktiveIds = new Set(angebote.map((a) => a.id));
+for (const id of Object.keys(verlauf)) {
+  if (!aktiveIds.has(id)) delete verlauf[id];
+  else if (verlauf[id].length > 500) verlauf[id] = verlauf[id].slice(-500);
+}
 await writeFile(new URL("data/verlauf.json", root), JSON.stringify(verlauf));
 
 console.log(`${neu.length} Angebote aktualisiert, ${angebote.length} gesamt, ${fehler.length} Fehler`);

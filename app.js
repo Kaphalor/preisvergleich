@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const eur = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 let angebote = [];
 let weitereLinks = [];
+let verlauf = {};
 
 function vorVielZeit(iso) {
   const min = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -14,6 +15,45 @@ function vorVielZeit(iso) {
 }
 
 const gesamt = (a) => a.preis + (a.versand ?? 0);
+
+// Kleine Verlaufskurve (SVG) plus Tiefstpreis für ein Angebot. Gibt null zurück, wenn es keinen Verlauf gibt.
+function verlaufZelle(id) {
+  const reihe = verlauf[id];
+  if (!reihe?.length) return null;
+  const preise = reihe.map((p) => p.preis);
+  const min = Math.min(...preise), max = Math.max(...preise);
+  const wrap = document.createElement("span");
+  wrap.className = "verlauf";
+  wrap.title = reihe.map((p) => `${new Date(p.t).toLocaleDateString("de-DE")}: ${eur.format(p.preis)}`).join("\n");
+
+  if (reihe.length > 1) {
+    const ns = "http://www.w3.org/2000/svg";
+    const b = 80, h = 20;
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${b} ${h}`);
+    svg.setAttribute("width", b);
+    svg.setAttribute("height", h);
+    svg.setAttribute("aria-hidden", "true");
+    const t0 = new Date(reihe[0].t).getTime();
+    const dt = Math.max(Date.now() - t0, 1);
+    const y = (p) => (max === min ? h / 2 : h - 2 - ((p - min) / (max - min)) * (h - 4));
+    // Stufenlinie: ein Preis gilt bis zur nächsten Änderung, der letzte bis heute.
+    let d = "";
+    reihe.forEach((p, i) => {
+      const x = ((new Date(p.t).getTime() - t0) / dt) * b;
+      d += i === 0 ? `M${x.toFixed(1)},${y(p.preis).toFixed(1)}` : `H${x.toFixed(1)}V${y(p.preis).toFixed(1)}`;
+    });
+    d += `H${b}`;
+    const pfad = document.createElementNS(ns, "path");
+    pfad.setAttribute("d", d);
+    svg.append(pfad);
+    wrap.append(svg);
+  }
+  const text = document.createElement("span");
+  text.textContent = `Tiefst ${eur.format(min)}`;
+  wrap.append(text);
+  return wrap;
+}
 
 function render() {
   const q = $("q").value.trim().toLowerCase();
@@ -33,11 +73,13 @@ function render() {
 
   const tbody = document.querySelector("#liste tbody");
   tbody.replaceChildren();
-  const minGesamt = treffer.length ? Math.min(...treffer.map(gesamt)) : null;
+  // Günstigstes Angebot markieren, aber nur unter den lieferbaren (verfuegbar === false zählt nicht).
+  const lieferbar = treffer.filter((a) => a.verfuegbar !== false);
+  const minGesamt = lieferbar.length ? Math.min(...lieferbar.map(gesamt)) : null;
 
   for (const a of treffer.slice(0, 300)) {
     const tr = document.createElement("tr");
-    if (gesamt(a) === minGesamt) tr.className = "best";
+    if (a.verfuegbar !== false && gesamt(a) === minGesamt) tr.className = "best";
 
     const tdTitel = document.createElement("td");
     const link = document.createElement("a");
@@ -56,12 +98,16 @@ function render() {
     };
     tr.append(
       tdTitel,
-      zelle(a.shop + (a.verfuegbar === false ? " (nicht lieferbar)" : "") + (a.richtwert ? " (Richtwert)" : "")),
+      zelle(a.shop + (a.verfuegbar === false ? " (nicht lieferbar)" : "")),
       zelle(eur.format(a.preis), "num"),
       zelle(a.versand == null ? "?" : a.versand === 0 ? "kostenlos" : eur.format(a.versand), "num"),
       zelle(eur.format(gesamt(a)), "num"),
       zelle(vorVielZeit(a.stand))
     );
+    const tdVerlauf = zelle("", "verlauf-zelle");
+    const kurve = verlaufZelle(a.id);
+    if (kurve) tdVerlauf.append(kurve);
+    tr.append(tdVerlauf);
     tbody.append(tr);
   }
 
@@ -101,6 +147,10 @@ async function init() {
   } catch (e) {
     $("stand").textContent = "Daten konnten nicht geladen werden (data/preise.json). Seite über einen Webserver öffnen, nicht per file://.";
   }
+  try {
+    const res = await fetch("data/verlauf.json", { cache: "no-cache" });
+    if (res.ok) verlauf = await res.json();
+  } catch { /* Verlauf ist optional */ }
   try {
     const res = await fetch("config/links.json", { cache: "no-cache" });
     if (res.ok) weitereLinks = (await res.json()).links ?? [];
