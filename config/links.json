@@ -1,14 +1,170 @@
 {
   "_hinweis": "Weitere Anbieter, die nicht automatisch abgerufen werden (Bot-Schutz, AGB oder Vergleichsseiten). Werden unter der Tabelle als Links angezeigt.",
   "links": [
-    { "suchbegriff": "TRV-ZBT", "name": "Expert4House (ca. 34,89 €, Bot-Schutz)", "url": "https://www.expert4house.com/en/smart-thermostats/thermostatic-valves/sonoff-trv-gen2-trv-zbt-smart-zigbee-thermostatic-radiator-valve" },
-    { "suchbegriff": "TRV-ZBT", "name": "Alza.de (ca. 44,90 €, Bot-Schutz)", "url": "https://www.alza.de/sonoff-zigbee-thermostatic-radiator-valve-gen-2-trv-zbt-1-pack-d13542901.htm" },
-    { "suchbegriff": "TRV-ZBT", "name": "Amazon.de (Angebot 1)", "url": "https://www.amazon.de/SONOFF-Heizk%C3%B6rperthermostat-TRV-ZBT-IPS-Bildschirm-Temperaturmessung/dp/B0HBPYZPQL" },
-    { "suchbegriff": "TRV-ZBT", "name": "Amazon.de (Angebot 2)", "url": "https://www.amazon.de/SONOFF-TRV-Gen2-Heizk%C3%B6rperthermostat-kompatibel/dp/B0HNGJP4SR" },
-    { "suchbegriff": "TRV-ZBT", "name": "eBay.de", "url": "https://www.ebay.de/itm/126736453946" },
-    { "suchbegriff": "TRV-ZBT", "name": "Geizhals (Preisvergleich)", "url": "https://geizhals.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html" },
-    { "suchbegriff": "TRV-ZBT", "name": "Heise Preisvergleich", "url": "https://preisvergleich.heise.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html" },
-    { "suchbegriff": "TRV-ZBT", "name": "Sonoff offiziell (US-Shop, USD)", "url": "https://sonoff.tech/en-us/products/sonoff-trv-gen2-zigbee-thermostatic-radiator-valve-trv-zbt" },
-    { "suchbegriff": "TRV-ZBT", "name": "Sonoff.cz (Tschechien, CZK)", "url": "https://www.sonoff.cz/p/sonoff-trv-gen2-zigbee-termostaticka-hlavice" }
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Expert4House (ca. 34,89 €, Bot-Schutz)",
+      "url": "https://www.expert4house.com/en/smart-thermostats/thermostatic-valves/sonoff-trv-gen2-trv-zbt-smart-zigbee-thermostatic-radiator-valve"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Alza.de (ca. 44,90 €, Bot-Schutz)",
+      "url": "https://www.alza.de/sonoff-zigbee-thermostatic-radiator-valve-gen-2-trv-zbt-1-pack-d13542901.htm"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Amazon.de (Angebot 1)",
+      "url": "https://www.amazon.de/SONOFF-Heizk%C3%B6rperthermostat-TRV-ZBT-IPS-Bildschirm-Temperaturmessung/dp/B0HBPYZPQL"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Amazon.de (Angebot 2)",
+      "url": "https://www.amazon.de/SONOFF-TRV-Gen2-Heizk%C3%B6rperthermostat-kompatibel/dp/B0HNGJP4SR"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "eBay.de",
+      "url": "https://www.ebay.de/itm/126736453946"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Geizhals (Preisvergleich)",
+      "url": "https://geizhals.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Heise Preisvergleich",
+      "url": "https://preisvergleich.heise.de/sonoff-trv-gen2-heizkoerperthermostat-trv-zbt-a3918107.html"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Sonoff offiziell (US-Shop, USD)",
+      "url": "https://sonoff.tech/en-us/products/sonoff-trv-gen2-zigbee-thermostatic-radiator-valve-trv-zbt"
+    },
+    {
+      "suchbegriff": "TRV-ZBT",
+      "name": "Sonoff.cz (Tschechien, CZK)",
+      "url": "https://www.sonoff.cz/p/sonoff-trv-gen2-zigbee-termostaticka-hlavice"
+    },
+    {
+      "suchbegriff": "iPhone 17 256GB",
+      "name": "Geizhals: Apple iPhone 17 256GB",
+      "url": "https://geizhals.de/?fs=iPhone+17+256GB"
+    },
+    {
+      "suchbegriff": "iPhone 18 Pro 256GB",
+      "name": "Geizhals: Apple iPhone 18 Pro 256GB",
+      "url": "https://geizhals.de/?fs=iPhone+18+Pro+256GB"
+    },
+    {
+      "suchbegriff": "Samsung Galaxy S26 256GB",
+      "name": "Geizhals: Samsung Galaxy S26 256GB",
+      "url": "https://geizhals.de/?fs=Samsung+Galaxy+S26+256GB"
+    },
+    {
+      "suchbegriff": "Samsung Galaxy S26 Ultra 256GB",
+      "name": "Geizhals: Samsung Galaxy S26 Ultra 256GB",
+      "url": "https://geizhals.de/?fs=Samsung+Galaxy+S26+Ultra+256GB"
+    },
+    {
+      "suchbegriff": "iPad 11 2025 128GB",
+      "name": "Geizhals: Apple iPad 11\" (2025) 128GB WLAN",
+      "url": "https://geizhals.de/?fs=iPad+11+2025+128GB"
+    },
+    {
+      "suchbegriff": "Lenovo IdeaPad Slim 5 16",
+      "name": "Geizhals: Lenovo IdeaPad Slim 5 OLED 16\" Core Ultra 5 16GB/512GB",
+      "url": "https://geizhals.de/?fs=Lenovo+IdeaPad+Slim+5+16"
+    },
+    {
+      "suchbegriff": "MacBook Air 13 M5",
+      "name": "Geizhals: Apple MacBook Air 13\" M5 16GB/512GB",
+      "url": "https://geizhals.de/?fs=MacBook+Air+13+M5"
+    },
+    {
+      "suchbegriff": "MacBook Neo",
+      "name": "Geizhals: Apple MacBook Neo 256GB",
+      "url": "https://geizhals.de/?fs=MacBook+Neo"
+    },
+    {
+      "suchbegriff": "PlayStation 5 Pro Konsole",
+      "name": "Geizhals: Sony PlayStation 5 Pro",
+      "url": "https://geizhals.de/?fs=PlayStation+5+Pro+Konsole"
+    },
+    {
+      "suchbegriff": "LG OLED C5 55",
+      "name": "Geizhals: LG OLED evo C5 55\" (Fernseher)",
+      "url": "https://geizhals.de/?fs=LG+OLED+C5+55"
+    },
+    {
+      "suchbegriff": "Apple Watch Series 11",
+      "name": "Geizhals: Apple Watch Series 11 42mm",
+      "url": "https://geizhals.de/?fs=Apple+Watch+Series+11"
+    },
+    {
+      "suchbegriff": "Garmin Venu 4",
+      "name": "Geizhals: Garmin Venu 4 41mm",
+      "url": "https://geizhals.de/?fs=Garmin+Venu+4"
+    },
+    {
+      "suchbegriff": "Xbox Series X Konsole",
+      "name": "Geizhals: Microsoft Xbox Series X",
+      "url": "https://geizhals.de/?fs=Xbox+Series+X+Konsole"
+    },
+    {
+      "suchbegriff": "Canon PIXMA TR4755i",
+      "name": "Geizhals: Canon PIXMA TR4755i (Drucker)",
+      "url": "https://geizhals.de/?fs=Canon+PIXMA+TR4755i"
+    },
+    {
+      "suchbegriff": "Sony WH-1000XM6",
+      "name": "Geizhals: Sony WH-1000XM6 (Kopfhörer)",
+      "url": "https://geizhals.de/?fs=Sony+WH-1000XM6"
+    },
+    {
+      "suchbegriff": "AirPods Pro 3",
+      "name": "Geizhals: Apple AirPods Pro 3",
+      "url": "https://geizhals.de/?fs=AirPods+Pro+3"
+    },
+    {
+      "suchbegriff": "Samsung Galaxy Tab S10 FE 128GB",
+      "name": "Geizhals: Samsung Galaxy Tab S10 FE 128GB WLAN (Tablet)",
+      "url": "https://geizhals.de/?fs=Samsung+Galaxy+Tab+S10+FE+128GB"
+    },
+    {
+      "suchbegriff": "Nintendo Switch 2 Konsole",
+      "name": "Geizhals: Nintendo Switch 2",
+      "url": "https://geizhals.de/?fs=Nintendo+Switch+2+Konsole"
+    },
+    {
+      "suchbegriff": "JBL Flip 7",
+      "name": "Geizhals: JBL Flip 7",
+      "url": "https://geizhals.de/?fs=JBL+Flip+7"
+    },
+    {
+      "suchbegriff": "Samsung Galaxy Watch8 44mm",
+      "name": "Geizhals: Samsung Galaxy Watch8 44mm (Smartwatch)",
+      "url": "https://geizhals.de/?fs=Samsung+Galaxy+Watch8+44mm"
+    },
+    {
+      "suchbegriff": "Kindle Paperwhite 16GB",
+      "name": "Geizhals: Amazon Kindle Paperwhite 16GB (2024)",
+      "url": "https://geizhals.de/?fs=Kindle+Paperwhite+16GB"
+    },
+    {
+      "suchbegriff": "XGIMI MoGo 2 Pro",
+      "name": "Geizhals: XGIMI MoGo 2 Pro (Beamer)",
+      "url": "https://geizhals.de/?fs=XGIMI+MoGo+2+Pro"
+    },
+    {
+      "suchbegriff": "Ecovacs T50 Omni",
+      "name": "Geizhals: Ecovacs Deebot T50 Omni Gen 3 (Saugroboter)",
+      "url": "https://geizhals.de/?fs=Ecovacs+T50+Omni"
+    },
+    {
+      "suchbegriff": "DJI Neo 2",
+      "name": "Geizhals: DJI Neo 2 (Drohne)",
+      "url": "https://geizhals.de/?fs=DJI+Neo+2"
+    }
   ]
 }

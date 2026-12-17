@@ -21,11 +21,14 @@ export function aktiv() {
   return Boolean(process.env.EBAY_CLIENT_ID && process.env.EBAY_CLIENT_SECRET);
 }
 
-export async function suche(begriff, limit) {
+// minPreis (optional): nur Angebote ab diesem Preis, damit Zubehör nicht als günstigstes Gerät erscheint.
+export async function suche(begriff, limit, minPreis) {
   const url = new URL("https://api.ebay.com/buy/browse/v1/item_summary/search");
   url.searchParams.set("q", begriff);
   url.searchParams.set("limit", String(limit));
-  url.searchParams.set("filter", "buyingOptions:{FIXED_PRICE},priceCurrency:EUR");
+  const filter = ["buyingOptions:{FIXED_PRICE}", "priceCurrency:EUR", "conditions:{NEW}"];
+  if (minPreis) filter.push(`price:[${minPreis}..]`);
+  url.searchParams.set("filter", filter.join(","));
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${await holeToken()}`, "X-EBAY-C-MARKETPLACE-ID": "EBAY_DE" },
   });

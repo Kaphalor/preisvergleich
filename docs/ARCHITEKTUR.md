@@ -31,9 +31,11 @@ config/links.json ────────────────────�
 | `scripts/connectors/ebay.mjs` | eBay Browse API (Marktplatz `EBAY_DE`, nur Sofortkauf, nur EUR). |
 | `scripts/connectors/feed.mjs` | Generischer CSV-Feed mit eigenem CSV-Parser; Spaltenzuordnung aus `config/feeds.json`. |
 | `scripts/connectors/seiten.mjs` | Liest den Preis einer Produktseite aus JSON-LD (`Product.offers`) oder Meta-Tags (`product:price:amount`, `og:price:amount`). |
-| `config/suchbegriffe.json` | Suchbegriffe für eBay und Feeds, `maxProSuche` (Standard 20). |
+| `config/suchbegriffe.json` | Suchbegriffe für eBay und Feeds: Text oder `{ "begriff", "minPreis" }`; `maxProSuche` (Standard 20). |
 | `config/feeds.json` | Feed-Definitionen (Name, Shop, Trennzeichen, Spaltennamen). |
 | `config/produkte.json` | Watchlist einzelner Produktseiten für `seiten.mjs`. |
+| `scripts/pruefe-seiten.mjs` | Prüft, ob sich auf Produktseiten ein Preis auslesen lässt (ohne etwas zu schreiben). |
+| `.github/workflows/pruefe-seiten.yml` | Führt die Prüfung bei Änderungen an `config/produkte.json` außerhalb von `bau` oder per Hand aus. |
 | `config/links.json` | Manuelle Links (Shops mit Bot-Schutz, Vergleichsportale), nur Anzeige. |
 | `data/preise.json` | Aktuelle Angebote, wird vom Workflow geschrieben. |
 | `data/verlauf.json` | Preisverlauf je Angebots-ID, wird vom Workflow geschrieben. |
@@ -43,13 +45,14 @@ config/links.json ────────────────────�
 
 1. Liest `config/suchbegriffe.json`.
 2. **eBay** (nur wenn `EBAY_CLIENT_ID` und `EBAY_CLIENT_SECRET` gesetzt sind): eine Suche je
-   Suchbegriff. Das OAuth-Token (Client Credentials) wird pro Lauf einmal geholt.
+   Suchbegriff, nur Neuware zum Sofortkauf in EUR, ab `minPreis` (falls gesetzt, damit Hüllen und
+   anderes Zubehör nicht als günstigstes Gerät erscheinen). Das OAuth-Token wird pro Lauf einmal geholt.
 3. **Feeds**: aktiv ist jeder Eintrag aus `config/feeds.json`, für den `FEED_URL_<NAME>` gesetzt
    ist (`<NAME>` = `name` in Großbuchstaben). Ein Feed-Produkt wird übernommen, wenn **alle Wörter**
-   eines Suchbegriffs im Titel vorkommen (ohne Groß-/Kleinschreibung); es zählt der erste passende
-   Begriff.
+   eines Suchbegriffs im Titel vorkommen (ohne Groß-/Kleinschreibung) und der Preis mindestens
+   `minPreis` beträgt; es zählt der erste passende Begriff.
 4. **Seiten**: jede Seite aus `config/produkte.json` mit einem einfachen GET (Timeout 20 s, eigener
-   User-Agent). Bei Captcha, 403 oder fehlendem Preis schlägt nur diese Quelle fehl. Ein Preis in
+   User-Agent, 1 s Pause zwischen zwei Seiten). Bei Captcha, 403 oder fehlendem Preis schlägt nur diese Quelle fehl. Ein Preis in
    anderer Währung als EUR wird verworfen.
 5. Jede Quelle läuft in `versuche()`: Fehler werden gesammelt, der Lauf geht weiter.
 6. **Zusammenführen**: alte Angebote aus `data/preise.json` bleiben erhalten, solange ihr `stand`
@@ -117,12 +120,19 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
 - Job `deploy`: `actions/deploy-pages@v4`.
 - `concurrency: preise` verhindert parallele Läufe dieses Workflows.
 
-## Stand der Quellen (Analyse vom 17.12.2026)
+## Stand der Quellen (Dezember 2026)
 
-- **eBay** und **MediaMarkt-Feed** sind nicht aktiv: die Secrets sind leer, die Logs zeigen
-  „eBay übersprungen“.
-- **Aktiv** sind nur die zwei Watchlist-Seiten (mediarath.de, Homebrainz) für den Sonoff TRV-ZBT.
-  Die Suchbegriffe „Akkuschrauber“ und „USB-C Kabel“ liefern deshalb derzeit keine Treffer.
+- **eBay** und **MediaMarkt-Feed** sind nicht aktiv: die Secrets sind leer.
+- **Watchlist** (`config/produkte.json`): Sonoff TRV-ZBT bei mediarath.de und Homebrainz sowie die
+  24 meistgesuchten Elektronikgeräte in Deutschland (Google Trends Dez. 2025 bis Dez. 2026), je als
+  konkretes Modell. Quellen: Coolblue für alle Geräte außer Kindle, dazu Apple Store (ab-Preis der
+  Modellreihe) für iPhone, MacBook, Apple Watch und AirPods, tink.de für den Kindle und
+  office-partner.de für das Galaxy S26 Ultra.
+- **Getestete Shops** (Abruf von GitHub Actions aus, Dezember 2026): Preis auslesbar bei Coolblue,
+  Apple Store, tink.de, office-partner.de, mediarath.de, Homebrainz. Kein Preis bei Alternate,
+  Conrad, expert, freenet, MediaMarkt (HTTP 403), Galaxus, Otto, PlayStation Direct (Bot-Schutz oder
+  Preis nur per JavaScript) und den Samsung- und Apple-iPad-Konfiguratorseiten.
+- Für jedes Gerät gibt es zusätzlich einen Geizhals-Suchlink in `config/links.json`.
 - Amazon und AliExpress sind nicht angebunden (bräuchten Partnerkonten).
 
 ## Bekannte Probleme

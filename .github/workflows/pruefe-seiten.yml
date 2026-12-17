@@ -1,0 +1,23 @@
+name: Watchlist prüfen
+
+# Prüft bei Änderungen an config/produkte.json (außerhalb von bau) oder per Hand,
+# ob sich auf allen Produktseiten ein Preis auslesen lässt. Schreibt und committet nichts.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [bau]
+    paths: [config/produkte.json]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Seiten prüfen
+        run: node scripts/pruefe-seiten.mjs

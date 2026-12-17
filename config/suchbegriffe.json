@@ -1,4 +1,105 @@
 {
-  "suchbegriffe": ["Sonoff TRV-ZBT", "Akkuschrauber", "USB-C Kabel"],
+  "_hinweis": "Suchbegriffe für eBay und Produktfeeds. Ein Eintrag ist ein Text oder ein Objekt mit begriff und minPreis (EUR). minPreis filtert billiges Zubehör wie Hüllen oder Kabel aus.",
+  "suchbegriffe": [
+    "Sonoff TRV-ZBT",
+    "Akkuschrauber",
+    "USB-C Kabel",
+    {
+      "begriff": "iPhone 17 256GB",
+      "minPreis": 600
+    },
+    {
+      "begriff": "iPhone 18 Pro 256GB",
+      "minPreis": 900
+    },
+    {
+      "begriff": "Samsung Galaxy S26 256GB",
+      "minPreis": 450
+    },
+    {
+      "begriff": "Samsung Galaxy S26 Ultra 256GB",
+      "minPreis": 700
+    },
+    {
+      "begriff": "iPad 11 2025 128GB",
+      "minPreis": 250
+    },
+    {
+      "begriff": "Lenovo IdeaPad Slim 5 16",
+      "minPreis": 400
+    },
+    {
+      "begriff": "MacBook Air 13 M5",
+      "minPreis": 800
+    },
+    {
+      "begriff": "MacBook Neo",
+      "minPreis": 450
+    },
+    {
+      "begriff": "PlayStation 5 Pro Konsole",
+      "minPreis": 450
+    },
+    {
+      "begriff": "LG OLED C5 55",
+      "minPreis": 500
+    },
+    {
+      "begriff": "Apple Watch Series 11",
+      "minPreis": 250
+    },
+    {
+      "begriff": "Garmin Venu 4",
+      "minPreis": 200
+    },
+    {
+      "begriff": "Xbox Series X Konsole",
+      "minPreis": 300
+    },
+    {
+      "begriff": "Canon PIXMA TR4755i",
+      "minPreis": 40
+    },
+    {
+      "begriff": "Sony WH-1000XM6",
+      "minPreis": 200
+    },
+    {
+      "begriff": "AirPods Pro 3",
+      "minPreis": 150
+    },
+    {
+      "begriff": "Samsung Galaxy Tab S10 FE 128GB",
+      "minPreis": 250
+    },
+    {
+      "begriff": "Nintendo Switch 2 Konsole",
+      "minPreis": 300
+    },
+    {
+      "begriff": "JBL Flip 7",
+      "minPreis": 70
+    },
+    {
+      "begriff": "Samsung Galaxy Watch8 44mm",
+      "minPreis": 150
+    },
+    {
+      "begriff": "Kindle Paperwhite 16GB",
+      "minPreis": 90
+    },
+    {
+      "begriff": "XGIMI MoGo 2 Pro",
+      "minPreis": 250
+    },
+    {
+      "begriff": "Ecovacs T50 Omni",
+      "minPreis": 150
+    },
+    {
+      "begriff": "DJI Neo 2",
+      "minPreis": 120
+    }
+  ],
   "maxProSuche": 20
 }
