@@ -19,6 +19,8 @@ th { font-size: .8rem; text-transform: uppercase; color: var(--muted); }
 .num { text-align: right; white-space: nowrap; }
 tr.best td { background: var(--best); }
 a { color: var(--accent); }
+.verlauf { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .85rem; color: var(--muted); }
+.verlauf path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 @media (max-width: 640px) {
   thead { display: none; }
   table, tbody, tr, td { display: block; width: 100%; }

@@ -15,7 +15,7 @@ Das Projekt hat zwei Hälften, die nur über JSON-Dateien im Repo miteinander re
 
 ```
 config/*.json ──► scripts/update.mjs ──► data/preise.json ──► app.js (Browser)
-                    │  connectors/          data/verlauf.json   (wird noch nicht angezeigt)
+                    │  connectors/          data/verlauf.json
                     ├─ ebay.mjs   (eBay Browse API, Secrets)
                     ├─ feed.mjs   (CSV-Produktfeeds, z. B. Awin, Secrets)
                     └─ seiten.mjs (einzelne Produktseiten, JSON-LD/Meta-Tags, ohne Key)
@@ -57,7 +57,8 @@ config/links.json ────────────────────�
    aktuellen Zeitstempel. So bleibt bei einem Ausfall der letzte bekannte Preis stehen.
    IDs mit Präfix `demo:` werden verworfen (Überbleibsel der Demodaten).
 7. **Verlauf**: für jedes neu abgerufene Angebot wird ein Punkt `{t, preis}` angehängt, aber nur,
-   wenn sich der Preis gegenüber dem letzten Punkt geändert hat.
+   wenn sich der Preis gegenüber dem letzten Punkt geändert hat. Danach werden Einträge für Angebote,
+   die nicht mehr in `preise.json` stehen, gelöscht und jede Reihe auf 500 Punkte gekürzt.
 8. Exit-Code 1 nur, wenn **nichts** abgerufen wurde und es Fehler gab.
 
 ## Datenformat
@@ -92,11 +93,15 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
 
 ## Oberfläche (`app.js`)
 
-- Lädt `data/preise.json` (mit `cache: "no-cache"`) und optional `config/links.json`.
+- Lädt `data/preise.json` (mit `cache: "no-cache"`) und optional `data/verlauf.json` und
+  `config/links.json`.
 - Suche: alle eingegebenen Wörter müssen in `titel` oder `suchbegriff` vorkommen. Gesucht wird nur
   in bereits abgerufenen Angeboten, nicht live bei den Shops.
 - Filter nach Shop, Sortierung nach Gesamtpreis (Preis + Versand), Artikelpreis oder Aktualität.
-- Das günstigste Angebot nach Gesamtpreis wird grün markiert. Angezeigt werden höchstens 300 Zeilen.
+- Das günstigste **lieferbare** Angebot nach Gesamtpreis wird grün markiert. Angezeigt werden
+  höchstens 300 Zeilen.
+- Spalte „Verlauf“: kleine Stufenkurve und Tiefstpreis aus `data/verlauf.json`, Tooltip mit allen
+  Preisänderungen.
 - Linkliste unter der Tabelle: Einträge aus `config/links.json`, deren `suchbegriff` oder `name`
   zur Eingabe passt (nur bei nicht leerer Suche).
 - `?q=…` in der URL füllt das Suchfeld vor, z. B. `…/?q=TRV-ZBT`.
@@ -108,7 +113,7 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
 - Auslöser: Cron `17 */3 * * *` (UTC, alle 3 Stunden), manueller Start, Push auf `bau`.
   GitHub führt Cron-Läufe oft mit Verspätung aus, teils um mehrere Stunden.
 - Job `update`: Node 22, `node scripts/update.mjs`, dann Commit von `data/` als `preis-bot` mit
-  `[skip ci]` und `git push`; danach wird das ganze Repo (`path: .`) als Pages-Artefakt hochgeladen.
+  `[skip ci]` und `git push` (bei Ablehnung `git pull --rebase`, bis zu 3 Versuche); danach wird das ganze Repo (`path: .`) als Pages-Artefakt hochgeladen.
 - Job `deploy`: `actions/deploy-pages@v4`.
 - `concurrency: preise` verhindert parallele Läufe dieses Workflows.
 
@@ -129,17 +134,12 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
    `GITHUB_TOKEN` keinen Branch-Build auslösen, wird die Seite nach Bot-Commits vermutlich nicht neu
    veröffentlicht. Lösung: in Settings → Pages die Quelle auf **GitHub Actions** stellen (wie im
    README beschrieben) oder den `deploy`-Job entfernen und beim Branch-Deployment bleiben.
-2. **Push-Konflikt.** Kommt während eines (verspäteten) Laufs ein anderer Commit auf `bau`, scheitert
-   `git push` mit „rejected (fetch first)“. Ein `git pull --rebase` vor dem Push würde das abfangen.
-3. **Nicht lieferbare Angebote werden als günstigstes markiert.** Die grüne Markierung prüft
-   `verfuegbar` nicht; aktuell ist genau das nicht lieferbare mediarath-Angebot markiert.
-4. **Versand bei Watchlist-Seiten unbekannt.** `seiten.mjs` übernimmt `versand` aus
+2. **Versand bei Watchlist-Seiten unbekannt.** `seiten.mjs` übernimmt `versand` aus
    `config/produkte.json`, dort ist aber keiner eingetragen, daher „?“ in der Tabelle.
-5. **`data/verlauf.json` wird gesammelt, aber nicht angezeigt** und nie gekürzt. Bei aktiven eBay-
-   oder Feed-Quellen wächst die Datei unbegrenzt (auch Einträge für längst verschwundene Angebote).
-6. **Ungenutztes Feld `richtwert`.** `app.js` zeigt „(Richtwert)“ an, kein Connector setzt das Feld.
-7. **Veraltete Action-Versionen.** `checkout@v4`, `setup-node@v4` und `deploy-pages@v4` laufen noch
-   auf Node 20, GitHub zwingt sie bereits auf Node 24 (Warnung in jedem Lauf).
+
+Behoben in PR #2: Push-Konflikt im Workflow (jetzt `git pull --rebase` mit bis zu 3 Versuchen),
+Markierung nicht lieferbarer Angebote als günstigstes, fehlende Anzeige und unbegrenztes Wachstum von
+`data/verlauf.json`, ungenutztes Feld `richtwert`, veraltete Action-Versionen.
 
 ## Lokal testen
 

@@ -20,8 +20,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Preise abrufen
@@ -35,9 +35,16 @@ jobs:
           git config user.name "preis-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Preise aktualisiert [skip ci]"
-          git push
-      - uses: actions/upload-pages-artifact@v3
+          git diff --cached --quiet && exit 0
+          git commit -m "Preise aktualisiert [skip ci]"
+          # Falls während des Laufs ein anderer Commit auf den Branch kam: einspielen und erneut pushen.
+          for i in 1 2 3; do
+            git push && exit 0
+            sleep $((i * 5))
+            git pull --rebase
+          done
+          exit 1
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
   deploy:
@@ -48,4 +55,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
