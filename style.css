@@ -1,29 +1,154 @@
+/* Dunkles Design "Graphit": Layout mit Filterleiste, Watchlist-Tabelle, Detailansicht. */
 :root {
-  --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #6a737d;
-  --line: #e1e4e8; --accent: #0b6bcb; --best: #e6f4ea;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14171a; --card: #1d2125; --text: #e6e8ea; --muted: #959da5; --line: #30363d; --accent: #58a6ff; --best: #16301f; }
+  color-scheme: dark;
+  --bg: #0f1115; --karte: #171a21; --karte2: #1e222b; --linie: #2a2f3a;
+  --text: #eceef1; --leise: #a2a9b4; --akzent: #4fd1c5; --akzent-bg: rgba(79, 209, 197, .12);
+  --rot: #f87171; --radius: 14px;
+  --schrift: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
-header, main { max-width: 1000px; margin: 0 auto; padding: 16px; }
-h1 { margin: 8px 0 0; }
-.muted { color: var(--muted); font-size: .9rem; }
-#suche { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-#suche input { flex: 1 1 260px; }
-input, select { padding: 10px 12px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .8rem; text-transform: uppercase; color: var(--muted); }
-.num { text-align: right; white-space: nowrap; }
-tr.best td { background: var(--best); }
-a { color: var(--accent); }
-.verlauf { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .85rem; color: var(--muted); }
-.verlauf path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
-@media (max-width: 640px) {
-  thead { display: none; }
-  table, tbody, tr, td { display: block; width: 100%; }
-  tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
-  td { border: 0; padding: 2px 12px; text-align: left; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 var(--schrift); }
+a { color: var(--akzent); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.leise { color: var(--leise); font-size: .875rem; }
+.akzent { color: var(--akzent); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+
+.seite { max-width: 1240px; margin: 0 auto; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 20px; }
+
+/* Kopf */
+.kopf { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.kopf h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.kopf h1 a { color: var(--text); text-decoration: none; }
+#suche { flex: 1 1 380px; }
+.kopf .leise { margin: 0; }
+.suchfeld { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; background: var(--karte); border: 1px solid var(--linie); border-radius: 999px; color: var(--leise); }
+.suchfeld:focus-within { border-color: var(--akzent); }
+.suchfeld svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+.suchfeld input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); }
+
+/* Kennzahlen (Watchlist-Kopf) */
+.kennzahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.kennzahlen div { background: var(--karte); padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
+.kennzahlen span { font-size: 12px; color: var(--leise); text-transform: uppercase; letter-spacing: .06em; }
+.kennzahlen b { font-size: 24px; font-variant-numeric: tabular-nums; }
+
+/* Rumpf: Filter + Inhalt */
+.rumpf { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.filter { flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 20px; padding: 20px; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); }
+.filter summary { display: none; }
+.rumpf.im-detail .filter { display: none; }
+.filter fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.filter legend { padding: 0; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--leise); text-transform: uppercase; letter-spacing: .08em; }
+.filter label { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+.filter label small { margin-left: auto; color: var(--leise); }
+.filter input[type="checkbox"], .filter input[type="range"] { accent-color: var(--akzent); }
+.filter input[type="checkbox"] { width: 16px; height: 16px; }
+.filter input[type="range"] { width: 100%; }
+.spanne { display: flex; justify-content: space-between; font-size: 12px; color: var(--leise); }
+#inhalt { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.leiste { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.leiste p { margin: 0; }
+.leiste-rechts { display: flex; gap: 10px; flex-wrap: wrap; }
+select { height: 40px; padding: 0 12px; background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; }
+.umschalter { display: inline-flex; padding: 3px; background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; }
+.umschalter button { height: 32px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: var(--leise); cursor: pointer; }
+.umschalter button[aria-pressed="true"] { background: var(--akzent-bg); color: var(--akzent); font-weight: 600; }
+
+/* Listenansicht */
+.liste { display: flex; flex-direction: column; gap: 12px; }
+.geraet { display: flex; gap: 20px; align-items: center; padding: 16px; background: var(--karte); border: 1px solid var(--linie); border-radius: 16px; flex-wrap: wrap; }
+.geraet:hover { border-color: #3a4150; }
+.geraet-bild { width: 112px; height: 112px; flex: none; cursor: pointer; }
+.geraet-mitte { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.geraet h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.geraet-name { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.geraet-name:hover { color: var(--akzent); }
+.geraet-best { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; margin-left: auto; }
+.geraet-best b { font-size: 24px; font-weight: 700; color: var(--akzent); font-variant-numeric: tabular-nums; }
+.geraet-best.aus b { color: var(--leise); }
+
+.bild { display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--karte2); border-radius: 12px; color: var(--leise); }
+.bild img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 8px; }
+.bild svg { width: 40%; height: 40%; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .6; }
+
+.kacheln { display: flex; gap: 8px; flex-wrap: wrap; }
+.kachel { display: flex; flex-direction: column; gap: 1px; min-width: 140px; padding: 8px 12px; border: 1px solid var(--linie); border-radius: 10px; text-decoration: none; color: var(--text); }
+.kachel:hover { border-color: var(--leise); }
+.kachel span { font-size: 12px; color: var(--leise); }
+.kachel b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.kachel.best { border-color: var(--akzent); background: var(--akzent-bg); }
+.kachel.aus b { color: var(--leise); text-decoration: line-through; }
+.mehr { align-self: center; font-size: 13px; color: var(--leise); }
+
+/* Watchlist-Tabelle */
+.tabelle-rahmen, .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); }
+.tabelle-rahmen { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 500; color: var(--leise); text-transform: uppercase; letter-spacing: .06em; }
+td { padding: 8px 14px; border-top: 1px solid var(--linie); vertical-align: middle; }
+tr.gruppe td { background: var(--karte2); padding: 10px 14px; }
+.gruppe-kopf { display: flex; align-items: center; gap: 14px; }
+.gruppe-kopf .bild { width: 44px; height: 44px; border-radius: 8px; flex: none; }
+.gruppe-kopf .bild img { padding: 3px; }
+.gruppe-kopf button { padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; text-align: left; }
+.gruppe-kopf button:hover { color: var(--akzent); }
+.gruppe-kopf b { margin-left: auto; color: var(--akzent); white-space: nowrap; }
+td.shop { padding-left: 72px; color: var(--leise); }
+td.shop a { color: inherit; text-decoration: none; }
+td.shop a:hover { color: var(--akzent); text-decoration: underline; }
+tr.best td.shop { color: var(--text); font-weight: 600; }
+tr.best td.preis { color: var(--akzent); font-weight: 600; }
+.status-aus { color: var(--rot); }
+.verlauf { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: var(--leise); }
+.verlauf path { fill: none; stroke: var(--akzent); stroke-width: 1.5; }
+.verlauf path.flach { stroke-dasharray: 3 3; opacity: .6; }
+
+/* Detailansicht */
+#detail { display: flex; flex-direction: column; gap: 16px; }
+.zurueck { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; background: var(--karte); border: 1px solid var(--linie); border-radius: 10px; cursor: pointer; }
+.zurueck:hover { border-color: var(--akzent); }
+.detail-kopf { display: flex; gap: 28px; flex-wrap: wrap; padding: 24px; }
+.detail-kopf .bild { width: 240px; height: 240px; border-radius: 16px; flex: none; }
+.detail-kopf .bild img { padding: 16px; }
+.detail-text { flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.detail-kopf .detail-text h2 { margin: 0; font-size: 28px; line-height: 1.15; }
+.detail-preis { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.detail-preis b { font-size: 42px; color: var(--akzent); font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips span { padding: 6px 12px; border: 1px solid var(--linie); border-radius: 10px; font-size: 13px; color: var(--leise); }
+.karte h2, .karte h3 { margin: 0; font-size: 16px; }
+.diagramm { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.diagramm svg { width: 100%; height: auto; display: block; }
+.diagramm text { fill: var(--leise); font-size: 11px; }
+.diagramm .gitter { stroke: var(--linie); stroke-width: 1; }
+.diagramm .linie { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.legende { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--leise); }
+.legende i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+#links { padding: 18px 22px; }
+#links ul { margin: 10px 0 0; padding-left: 18px; }
+#links li { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  .seite { padding: 20px 16px 40px; }
+  .kennzahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter { max-width: none; gap: 16px; padding: 0 18px; }
+  .filter summary { display: flex; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; }
+  .filter[open] { padding-bottom: 18px; }
+  .geraet { gap: 12px 14px; }
+  .geraet-bild { width: 64px; height: 64px; }
+  .geraet-mitte { display: contents; }
+  .geraet h3 { flex: 1 1 160px; align-self: center; }
+  .kacheln { flex: 1 1 100%; }
+  .geraet-best { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-left: 0; }
+  .filter:not([open]) { gap: 0; }
+  .detail-kopf { padding: 18px; gap: 18px; }
+  .detail-kopf .detail-text h2 { font-size: 22px; }
+  .detail-preis b { font-size: 36px; }
+  .kachel { min-width: 0; flex: 1 1 130px; }
+  td.shop { padding-left: 14px; }
+  .detail-kopf .bild { width: 100%; height: 220px; }
 }

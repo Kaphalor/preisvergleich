@@ -3,39 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Preisvergleich</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Preisvergleich</h1>
-    <p id="stand" class="muted">Lade Daten …</p>
-  </header>
+  <div class="seite">
+    <header class="kopf">
+      <h1><a href="./" id="start">Preisvergleich</a></h1>
+      <form id="suche" role="search">
+        <label class="suchfeld">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Gerät suchen, z. B. iPhone 17" aria-label="Gerät suchen" autocomplete="off">
+        </label>
+      </form>
+      <p id="stand" class="leise">Lade Daten …</p>
+    </header>
 
-  <main>
-    <form id="suche" role="search">
-      <input id="q" type="search" placeholder="Artikel suchen, z. B. Akkuschrauber" autocomplete="off" autofocus>
-      <select id="shop" aria-label="Shop filtern"><option value="">Alle Shops</option></select>
-      <select id="sort" aria-label="Sortierung">
-        <option value="gesamt">Gesamtpreis (aufsteigend)</option>
-        <option value="preis">Artikelpreis (aufsteigend)</option>
-        <option value="neu">Zuletzt aktualisiert</option>
-      </select>
-    </form>
-
-    <p id="hinweis" class="muted"></p>
-    <table id="liste" hidden>
-      <thead>
-        <tr><th>Artikel</th><th>Shop</th><th class="num">Preis</th><th class="num">Versand</th><th class="num">Gesamt</th><th>Stand</th><th>Verlauf</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-
-    <section id="links" hidden>
-      <h2>Weitere Quellen (nicht automatisch abgerufen)</h2>
-      <ul></ul>
+    <section class="kennzahlen" aria-label="Überblick">
+      <div><span>Geräte</span><b id="k-geraete">–</b></div>
+      <div><span>Angebote</span><b id="k-angebote">–</b></div>
+      <div><span>Shops</span><b id="k-shops">–</b></div>
+      <div><span>Max. Ersparnis</span><b id="k-ersparnis" class="akzent">–</b></div>
     </section>
-  </main>
+
+    <div class="rumpf">
+      <details class="filter" id="filter" open>
+        <summary>Filter</summary>
+        <fieldset>
+          <legend>Shops</legend>
+          <div id="shops"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Höchstpreis</legend>
+          <input id="maxpreis" type="range" min="0" max="100" step="1" value="100" aria-describedby="maxpreis-wert">
+          <div class="spanne"><span>0 €</span><output id="maxpreis-wert">alle</output></div>
+        </fieldset>
+        <label class="schalter"><input id="lieferbar" type="checkbox"> Nur lieferbar</label>
+        <label class="schalter"><input id="mitverlauf" type="checkbox"> Nur mit Preisänderung</label>
+      </details>
+
+      <main id="inhalt">
+        <div id="uebersicht">
+          <div class="leiste">
+            <p id="hinweis" class="leise" aria-live="polite"></p>
+            <div class="leiste-rechts">
+              <div class="umschalter" role="group" aria-label="Ansicht">
+                <button type="button" data-ansicht="liste" aria-pressed="true">Liste</button>
+                <button type="button" data-ansicht="watchlist" aria-pressed="false">Watchlist</button>
+              </div>
+              <select id="sort" aria-label="Sortierung">
+                <option value="preis">Bester Preis</option>
+                <option value="ersparnis">Größte Ersparnis</option>
+                <option value="name">Name</option>
+                <option value="neu">Zuletzt geändert</option>
+              </select>
+            </div>
+          </div>
+          <div id="liste" class="liste"></div>
+          <div id="watchlist" class="tabelle-rahmen" hidden>
+            <table>
+              <thead><tr><th>Shop</th><th class="num">Preis</th><th class="num">Diff.</th><th>Status</th><th>Verlauf</th><th>Stand</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <article id="detail" hidden></article>
+
+        <section id="links" class="karte" hidden>
+          <h2>Weitere Quellen (nicht automatisch abgerufen)</h2>
+          <ul></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="t-geraet">
+    <article class="geraet">
+      <div class="geraet-bild" aria-hidden="true"></div>
+      <div class="geraet-mitte">
+        <h3><button type="button" class="geraet-name"></button></h3>
+        <div class="kacheln"></div>
+      </div>
+      <div class="geraet-best"><span class="leise">Bestpreis</span><b></b><small class="leise"></small></div>
+    </article>
+  </template>
 
   <script src="app.js"></script>
 </body>

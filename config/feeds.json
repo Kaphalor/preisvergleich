@@ -11,7 +11,8 @@
         "preis": "search_price",
         "versand": "delivery_cost",
         "url": "aw_deep_link",
-        "ean": "ean"
+        "ean": "ean",
+        "bild": "merchant_image_url"
       }
     }
   ]

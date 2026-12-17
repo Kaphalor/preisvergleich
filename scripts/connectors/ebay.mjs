@@ -43,5 +43,6 @@ export async function suche(begriff, limit, minPreis) {
     versand: i.shippingOptions?.[0]?.shippingCost ? Number(i.shippingOptions[0].shippingCost.value) : null,
     url: i.itemAffiliateWebUrl ?? i.itemWebUrl,
     ean: i.gtin ?? null,
+    bild: i.image?.imageUrl ?? null,
   })).filter((a) => Number.isFinite(a.preis));
 }

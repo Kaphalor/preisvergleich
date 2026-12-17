@@ -21,6 +21,22 @@ function zahl(v) {
   return Number(s);
 }
 
+// Produktbild: nur absolute https-Adressen übernehmen (die Seite zeigt sie als <img>).
+export function bildUrl(v, basis) {
+  if (!v) return null;
+  if (Array.isArray(v)) { for (const x of v) { const r = bildUrl(x, basis); if (r) return r; } return null; }
+  if (typeof v === "object") return bildUrl(v.contentUrl ?? v.url, basis);
+  try {
+    const u = new URL(String(v).trim(), basis);
+    return u.protocol === "https:" ? u.href : null;
+  } catch { return null; }
+}
+
+function metaWert(html, prop) {
+  return html.match(new RegExp(`<meta[^>]+(?:property|name|itemprop)=["']${prop}["'][^>]+content=["']([^"']+)["']`, "i"))?.[1]
+    ?? html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name|itemprop)=["']${prop}["']`, "i"))?.[1];
+}
+
 // Sucht rekursiv ein Objekt vom Typ Product in JSON-LD.
 function findeProdukt(node) {
   if (!node || typeof node !== "object") return null;
@@ -34,7 +50,8 @@ function findeProdukt(node) {
   return null;
 }
 
-export function extrahiere(html) {
+export function extrahiere(html, basis) {
+  const ogBild = bildUrl(metaWert(html, "og:image")?.replace(/&amp;/g, "&"), basis);
   // 1) JSON-LD
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     let json;
@@ -50,11 +67,10 @@ export function extrahiere(html) {
         verfuegbar: o.availability ? !/OutOfStock|SoldOut|Discontinued/i.test(String(o.availability)) : null,
       }))
       .filter((p) => Number.isFinite(p.preis));
-    if (preise.length) return preise.sort((a, b) => a.preis - b.preis)[0];
+    if (preise.length) return { ...preise.sort((a, b) => a.preis - b.preis)[0], bild: bildUrl(produkt.image, basis) ?? ogBild };
   }
   // 2) Meta-Tags (Open Graph / Shopify)
-  const meta = (prop) => html.match(new RegExp(`<meta[^>]+(?:property|name|itemprop)=["']${prop}["'][^>]+content=["']([^"']+)["']`, "i"))?.[1]
-    ?? html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name|itemprop)=["']${prop}["']`, "i"))?.[1];
+  const meta = (prop) => metaWert(html, prop);
   const preis = zahl(meta("product:price:amount") ?? meta("og:price:amount") ?? meta("price"));
   if (Number.isFinite(preis)) {
     const verf = meta("product:availability") ?? meta("og:availability");
@@ -62,6 +78,7 @@ export function extrahiere(html) {
       preis,
       waehrung: meta("product:price:currency") ?? meta("og:price:currency") ?? null,
       verfuegbar: verf ? !/out of stock|oos|sold/i.test(verf) : null,
+      bild: ogBild,
     };
   }
   return null;
@@ -73,7 +90,7 @@ export async function ladeSeite(eintrag) {
     signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error(`${eintrag.shop}: HTTP ${res.status}`);
-  const daten = extrahiere(await res.text());
+  const daten = extrahiere(await res.text(), eintrag.url);
   if (!daten) throw new Error(`${eintrag.shop}: kein Preis gefunden (Seitenstruktur oder Bot-Schutz)`);
   if (daten.waehrung && daten.waehrung !== "EUR") throw new Error(`${eintrag.shop}: Währung ${daten.waehrung} statt EUR`);
   return {
@@ -85,5 +102,6 @@ export async function ladeSeite(eintrag) {
     url: eintrag.url,
     suchbegriff: eintrag.suchbegriff,
     verfuegbar: daten.verfuegbar,
+    bild: eintrag.bild ?? daten.bild ?? null,
   };
 }
