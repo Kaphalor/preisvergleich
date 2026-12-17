@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-17T20:38:34.062Z",
+ "aktualisiert": "2026-12-17T21:02:37.918Z",
  "angebote": [
   {
    "id": "seite:mediarath:trv-zbt",
@@ -10,7 +10,8 @@
    "url": "https://mediarath.de/products/sonoff-trv-zbt-gen2-zigbee-3-0-smart-heizkorperthermostat-regler-radiator-valve",
    "suchbegriff": "TRV-ZBT",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://mediarath.de/cdn/shop/files/fcc4548ed2ac0580bc71a697072c3410.jpg?v=1794301394&width=1920",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:homebrainz:trv-zbt",
@@ -21,7 +22,8 @@
    "url": "https://www.homebrainz.de/p/sonoff-trv-gen2-zigbee-thermostatisches-heizkoerperventil-trv-zbt",
    "suchbegriff": "TRV-ZBT",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://homebrainz.s30.cdn-upgates.com/_cache/2/f/2fee043ac34425c3ac0b5ce28fb42833-sonoff-trv-zbt-zigbee-termostaticka-radiatorova-hlavica-gen-2.webp",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:iphone-17",
@@ -32,7 +34,8 @@
    "url": "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html",
    "suchbegriff": "iPhone 17 256GB",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2212660",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:iphone-17",
@@ -43,7 +46,8 @@
    "url": "https://www.apple.com/de/shop/buy-iphone/iphone-17",
    "suchbegriff": "iPhone 17 256GB",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-unselect-gallery-1-202509_GEO_EMEA?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1758739981039",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:iphone-18-pro",
@@ -54,7 +58,8 @@
    "url": "https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html",
    "suchbegriff": "iPhone 18 Pro 256GB",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/635403575",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:iphone-18-pro",
@@ -65,7 +70,8 @@
    "url": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro",
    "suchbegriff": "iPhone 18 Pro 256GB",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-18-pro-model-unselect-gallery-1-202609?wid=5120&hei=2880&fmt=jpeg&qlt=90&.v=1786041739689",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:galaxy-s26",
@@ -76,7 +82,8 @@
    "url": "https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html",
    "suchbegriff": "Samsung Galaxy S26 256GB",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/899873874",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:galaxy-s26-ultra",
@@ -87,7 +94,8 @@
    "url": "https://www.coolblue.de/produkt/975473/samsung-galaxy-s26-ultra-256gb-weiss-5g.html",
    "suchbegriff": "Samsung Galaxy S26 Ultra 256GB",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/1246576890",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:office-partner:galaxy-s26-ultra",
@@ -98,7 +106,8 @@
    "url": "https://www.office-partner.de/samsung-galaxy-s26-ultra-256gb-black-n2008290757",
    "suchbegriff": "Samsung Galaxy S26 Ultra 256GB",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://cdn-media.office-partner.de/product-management/products/assets/n2008296070/product_image/SEG_Galaxy_S26_Ultra_SM_S948B_Black_Single_Cutout_Logoscreen_CMYK.jpeg",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:ipad",
@@ -109,7 +118,8 @@
    "url": "https://www.coolblue.de/produkt/960489/apple-ipad-2025-11-128gb-wi-fi-silber.html",
    "suchbegriff": "iPad 11 2025 128GB",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2144964",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:laptop",
@@ -120,7 +130,8 @@
    "url": "https://www.coolblue.de/produkt/980500/lenovo-ideapad-slim-5-oled-16iph11-16-intel-core-ultra-5-16gb-ram-512-gb-ssd.html",
    "suchbegriff": "Lenovo IdeaPad Slim 5 16",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/722956247",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:macbook-air-m5",
@@ -131,7 +142,8 @@
    "url": "https://www.coolblue.de/produkt/976890/apple-macbook-air-13-m5-10-core-cpu-8-core-gpu-16gb-512gb-mitternacht-qwertz.html",
    "suchbegriff": "MacBook Air 13 M5",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2135124028",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:macbook-air-m5",
@@ -142,7 +154,8 @@
    "url": "https://www.apple.com/de/shop/buy-mac/macbook-air",
    "suchbegriff": "MacBook Air 13 M5",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-size-unselect-202601-gallery-1?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1767638925491",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:macbook-neo",
@@ -153,7 +166,8 @@
    "url": "https://www.coolblue.de/produkt/976995/apple-macbook-neo-2026-a18-pro-256gb-silber-qwertz.html",
    "suchbegriff": "MacBook Neo",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/297500765",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:macbook-neo",
@@ -164,7 +178,8 @@
    "url": "https://www.apple.com/de/shop/buy-mac/macbook-neo",
    "suchbegriff": "MacBook Neo",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-neo-color-unselect-202603-gallery-1?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1771560008657",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:ps5-pro",
@@ -175,7 +190,8 @@
    "url": "https://www.coolblue.de/produkt/954519/playstation-5-pro-digital-edition.html",
    "suchbegriff": "PlayStation 5 Pro Konsole",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2094371",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:tv-lg-c5",
@@ -186,7 +202,8 @@
    "url": "https://www.coolblue.de/produkt/964449/lg-55-oled-evo-c5-4k-2025.html",
    "suchbegriff": "LG OLED C5 55",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2172642",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:apple-watch-11",
@@ -197,7 +214,8 @@
    "url": "https://www.coolblue.de/produkt/968976/apple-watch-series-11-42-mm-schwarz-sportarmband-s-m.html",
    "suchbegriff": "Apple Watch Series 11",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2213270",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:apple-watch-11",
@@ -208,7 +226,8 @@
    "url": "https://www.apple.com/de/shop/buy-watch/apple-watch",
    "suchbegriff": "Apple Watch Series 11",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/s12-case-unselect-gallery-1-202609_GEO_DE?wid=5120&hei=3280&fmt=jpeg&qlt=90&.v=1787726537606",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:garmin-venu-4",
@@ -219,7 +238,8 @@
    "url": "https://www.coolblue.de/produkt/969835/garmin-venu-4-schwarz-41-mm.html",
    "suchbegriff": "Garmin Venu 4",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2216872",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:xbox-series-x",
@@ -230,7 +250,8 @@
    "url": "https://www.coolblue.de/produkt/867421/xbox-series-x.html",
    "suchbegriff": "Xbox Series X Konsole",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/1472071",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:drucker",
@@ -241,7 +262,8 @@
    "url": "https://www.coolblue.de/produkt/956171/canon-pixma-tr4755i.html",
    "suchbegriff": "Canon PIXMA TR4755i",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2110220",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:kopfhoerer-sony-xm6",
@@ -252,7 +274,8 @@
    "url": "https://www.coolblue.de/produkt/962722/sony-wh-1000xm6-schwarz.html",
    "suchbegriff": "Sony WH-1000XM6",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2175273",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:airpods-pro-3",
@@ -263,7 +286,8 @@
    "url": "https://www.coolblue.de/produkt/969421/apple-airpods-pro-3.html",
    "suchbegriff": "AirPods Pro 3",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2213106",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:apple:airpods-pro-3",
@@ -274,7 +298,8 @@
    "url": "https://www.apple.com/de/shop/buy-airpods/airpods-pro-3",
    "suchbegriff": "AirPods Pro 3",
    "verfuegbar": null,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-pro-3-hero-select-202509?wid=976&hei=916&fmt=jpeg&qlt=90&.v=1758077264484",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:tablet",
@@ -285,7 +310,8 @@
    "url": "https://www.coolblue.de/produkt/961311/samsung-galaxy-tab-s10-fe-10-9-zoll-128gb-wi-fi-grau.html",
    "suchbegriff": "Samsung Galaxy Tab S10 FE 128GB",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2154366",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:switch-2",
@@ -296,7 +322,8 @@
    "url": "https://www.coolblue.de/produkt/959850/nintendo-switch-2.html",
    "suchbegriff": "Nintendo Switch 2 Konsole",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2158047",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:jbl-flip-7",
@@ -307,7 +334,8 @@
    "url": "https://www.coolblue.de/produkt/959873/jbl-flip-7-schwarz.html",
    "suchbegriff": "JBL Flip 7",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2148093",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:smartwatch",
@@ -318,7 +346,8 @@
    "url": "https://www.coolblue.de/produkt/966435/samsung-galaxy-watch8-dunkelgrau-44-mm.html",
    "suchbegriff": "Samsung Galaxy Watch8 44mm",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2194667",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:tink:kindle",
@@ -329,7 +358,8 @@
    "url": "https://www.tink.de/p/amazon-kindle-paperwhite-16-gb",
    "suchbegriff": "Kindle Paperwhite 16GB",
    "verfuegbar": false,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://www.tink.de/media/catalog/product/t/i/titel_schwarz_1.jpg",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:beamer",
@@ -340,7 +370,8 @@
    "url": "https://www.coolblue.de/produkt/970194/xgimi-mogo-2-pro-bundle-gtv.html",
    "suchbegriff": "XGIMI MoGo 2 Pro",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2218229",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:saugroboter",
@@ -351,7 +382,8 @@
    "url": "https://www.coolblue.de/produkt/978085/ecovacs-t50-omni-gen-3.html",
    "suchbegriff": "Ecovacs T50 Omni",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/625556880",
+   "stand": "2026-12-17T21:02:37.918Z"
   },
   {
    "id": "seite:coolblue:dji-neo-2",
@@ -362,7 +394,8 @@
    "url": "https://www.coolblue.de/produkt/971928/dji-neo-2.html",
    "suchbegriff": "DJI Neo 2",
    "verfuegbar": true,
-   "stand": "2026-12-17T20:38:34.062Z"
+   "bild": "https://image.coolblue.nl/500x500/products/2234632",
+   "stand": "2026-12-17T21:02:37.918Z"
   }
  ]
 }
