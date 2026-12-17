@@ -20,6 +20,11 @@ for (const e of eintraege) {
     const html = await res.text();
     const d = res.ok ? extrahiere(html) : null;
     if (d) ok++;
+    if (process.env.DEBUG && !d) {
+      const ld = [...html.matchAll(/application\/ld\+json/gi)].length;
+      const p = html.match(/.{0,80}"price(?:Amount)?"\s*:\s*"?[\d.,]+.{0,40}/i)?.[0];
+      console.log(`  ld+json=${ld} len=${html.length} preis-snippet=${p ?? "-"}`);
+    }
     zeile = `${res.ok && d ? "OK    " : "FEHLER"} HTTP ${res.status} ${d ? `${d.preis} ${d.waehrung ?? "?"} verfügbar=${d.verfuegbar}` : "kein Preis"}`;
   } catch (err) {
     zeile = `FEHLER ${err.message}`;

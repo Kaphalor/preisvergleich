@@ -21,5 +21,5 @@ jobs:
           node-version: 22
       - name: Seiten prüfen
         run: |
-          if [ -f kandidaten.txt ]; then node scripts/pruefe-seiten.mjs kandidaten.txt; fi
+          if [ -f kandidaten.txt ]; then DEBUG=1 node scripts/pruefe-seiten.mjs kandidaten.txt; fi
           node scripts/pruefe-seiten.mjs
