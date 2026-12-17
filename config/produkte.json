@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Produktseiten, deren Preis per JSON-LD/Meta-Tags ausgelesen wird. Nur Shops ohne Bot-Schutz eintragen (Expert4House und Alza.de liefern 403 und stehen deshalb in config/links.json).",
+  "_hinweis": "Produktseiten, deren Preis per JSON-LD/Meta-Tags ausgelesen wird. Nur Shops ohne Bot-Schutz eintragen (Expert4House und Alza.de liefern 403 und stehen deshalb in config/links.json). Neue Seiten vor dem Eintragen mit dem Workflow „Watchlist prüfen“ bzw. node scripts/pruefe-seiten.mjs testen. Apple-Store-Seiten liefern den niedrigsten Preis der Modellreihe (ab-Preis).",
   "seiten": [
     {
       "id": "seite:mediarath:trv-zbt",
@@ -14,6 +14,223 @@
       "titel": "Sonoff TRV Gen2 (TRV-ZBT) Zigbee Heizkörperthermostat",
       "suchbegriff": "TRV-ZBT",
       "url": "https://www.homebrainz.de/p/sonoff-trv-gen2-zigbee-thermostatisches-heizkoerperventil-trv-zbt"
+    },
+    {
+      "id": "seite:coolblue:iphone-17",
+      "shop": "Coolblue",
+      "titel": "Apple iPhone 17 256GB",
+      "suchbegriff": "iPhone 17 256GB",
+      "url": "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html"
+    },
+    {
+      "id": "seite:apple:iphone-17",
+      "shop": "Apple Store",
+      "titel": "Apple iPhone 17 256GB (ab-Preis der Modellreihe)",
+      "suchbegriff": "iPhone 17 256GB",
+      "url": "https://www.apple.com/de/shop/buy-iphone/iphone-17"
+    },
+    {
+      "id": "seite:coolblue:iphone-18-pro",
+      "shop": "Coolblue",
+      "titel": "Apple iPhone 18 Pro 256GB",
+      "suchbegriff": "iPhone 18 Pro 256GB",
+      "url": "https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html"
+    },
+    {
+      "id": "seite:apple:iphone-18-pro",
+      "shop": "Apple Store",
+      "titel": "Apple iPhone 18 Pro 256GB (ab-Preis der Modellreihe)",
+      "suchbegriff": "iPhone 18 Pro 256GB",
+      "url": "https://www.apple.com/de/shop/buy-iphone/iphone-18-pro"
+    },
+    {
+      "id": "seite:coolblue:galaxy-s26",
+      "shop": "Coolblue",
+      "titel": "Samsung Galaxy S26 256GB",
+      "suchbegriff": "Samsung Galaxy S26 256GB",
+      "url": "https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html"
+    },
+    {
+      "id": "seite:coolblue:galaxy-s26-ultra",
+      "shop": "Coolblue",
+      "titel": "Samsung Galaxy S26 Ultra 256GB",
+      "suchbegriff": "Samsung Galaxy S26 Ultra 256GB",
+      "url": "https://www.coolblue.de/produkt/975473/samsung-galaxy-s26-ultra-256gb-weiss-5g.html"
+    },
+    {
+      "id": "seite:office-partner:galaxy-s26-ultra",
+      "shop": "office-partner.de",
+      "titel": "Samsung Galaxy S26 Ultra 256GB",
+      "suchbegriff": "Samsung Galaxy S26 Ultra 256GB",
+      "url": "https://www.office-partner.de/samsung-galaxy-s26-ultra-256gb-black-n2008290757"
+    },
+    {
+      "id": "seite:coolblue:ipad",
+      "shop": "Coolblue",
+      "titel": "Apple iPad 11\" (2025) 128GB WLAN",
+      "suchbegriff": "iPad 11 2025 128GB",
+      "url": "https://www.coolblue.de/produkt/960489/apple-ipad-2025-11-128gb-wi-fi-silber.html"
+    },
+    {
+      "id": "seite:coolblue:laptop",
+      "shop": "Coolblue",
+      "titel": "Lenovo IdeaPad Slim 5 OLED 16\" Core Ultra 5 16GB/512GB",
+      "suchbegriff": "Lenovo IdeaPad Slim 5 16",
+      "url": "https://www.coolblue.de/produkt/980500/lenovo-ideapad-slim-5-oled-16iph11-16-intel-core-ultra-5-16gb-ram-512-gb-ssd.html"
+    },
+    {
+      "id": "seite:coolblue:macbook-air-m5",
+      "shop": "Coolblue",
+      "titel": "Apple MacBook Air 13\" M5 16GB/512GB",
+      "suchbegriff": "MacBook Air 13 M5",
+      "url": "https://www.coolblue.de/produkt/976890/apple-macbook-air-13-m5-10-core-cpu-8-core-gpu-16gb-512gb-mitternacht-qwertz.html"
+    },
+    {
+      "id": "seite:apple:macbook-air-m5",
+      "shop": "Apple Store",
+      "titel": "Apple MacBook Air 13\" M5 16GB/512GB (ab-Preis der Modellreihe)",
+      "suchbegriff": "MacBook Air 13 M5",
+      "url": "https://www.apple.com/de/shop/buy-mac/macbook-air"
+    },
+    {
+      "id": "seite:coolblue:macbook-neo",
+      "shop": "Coolblue",
+      "titel": "Apple MacBook Neo 256GB",
+      "suchbegriff": "MacBook Neo",
+      "url": "https://www.coolblue.de/produkt/976995/apple-macbook-neo-2026-a18-pro-256gb-silber-qwertz.html"
+    },
+    {
+      "id": "seite:apple:macbook-neo",
+      "shop": "Apple Store",
+      "titel": "Apple MacBook Neo 256GB (ab-Preis der Modellreihe)",
+      "suchbegriff": "MacBook Neo",
+      "url": "https://www.apple.com/de/shop/buy-mac/macbook-neo"
+    },
+    {
+      "id": "seite:coolblue:ps5-pro",
+      "shop": "Coolblue",
+      "titel": "Sony PlayStation 5 Pro",
+      "suchbegriff": "PlayStation 5 Pro Konsole",
+      "url": "https://www.coolblue.de/produkt/954519/playstation-5-pro-digital-edition.html"
+    },
+    {
+      "id": "seite:coolblue:tv-lg-c5",
+      "shop": "Coolblue",
+      "titel": "LG OLED evo C5 55\" (Fernseher)",
+      "suchbegriff": "LG OLED C5 55",
+      "url": "https://www.coolblue.de/produkt/964449/lg-55-oled-evo-c5-4k-2025.html"
+    },
+    {
+      "id": "seite:coolblue:apple-watch-11",
+      "shop": "Coolblue",
+      "titel": "Apple Watch Series 11 42mm",
+      "suchbegriff": "Apple Watch Series 11",
+      "url": "https://www.coolblue.de/produkt/968976/apple-watch-series-11-42-mm-schwarz-sportarmband-s-m.html"
+    },
+    {
+      "id": "seite:apple:apple-watch-11",
+      "shop": "Apple Store",
+      "titel": "Apple Watch Series 11 42mm (ab-Preis der Modellreihe)",
+      "suchbegriff": "Apple Watch Series 11",
+      "url": "https://www.apple.com/de/shop/buy-watch/apple-watch"
+    },
+    {
+      "id": "seite:coolblue:garmin-venu-4",
+      "shop": "Coolblue",
+      "titel": "Garmin Venu 4 41mm",
+      "suchbegriff": "Garmin Venu 4",
+      "url": "https://www.coolblue.de/produkt/969835/garmin-venu-4-schwarz-41-mm.html"
+    },
+    {
+      "id": "seite:coolblue:xbox-series-x",
+      "shop": "Coolblue",
+      "titel": "Microsoft Xbox Series X",
+      "suchbegriff": "Xbox Series X Konsole",
+      "url": "https://www.coolblue.de/produkt/867421/xbox-series-x.html"
+    },
+    {
+      "id": "seite:coolblue:drucker",
+      "shop": "Coolblue",
+      "titel": "Canon PIXMA TR4755i (Drucker)",
+      "suchbegriff": "Canon PIXMA TR4755i",
+      "url": "https://www.coolblue.de/produkt/956171/canon-pixma-tr4755i.html"
+    },
+    {
+      "id": "seite:coolblue:kopfhoerer-sony-xm6",
+      "shop": "Coolblue",
+      "titel": "Sony WH-1000XM6 (Kopfhörer)",
+      "suchbegriff": "Sony WH-1000XM6",
+      "url": "https://www.coolblue.de/produkt/962722/sony-wh-1000xm6-schwarz.html"
+    },
+    {
+      "id": "seite:coolblue:airpods-pro-3",
+      "shop": "Coolblue",
+      "titel": "Apple AirPods Pro 3",
+      "suchbegriff": "AirPods Pro 3",
+      "url": "https://www.coolblue.de/produkt/969421/apple-airpods-pro-3.html"
+    },
+    {
+      "id": "seite:apple:airpods-pro-3",
+      "shop": "Apple Store",
+      "titel": "Apple AirPods Pro 3 (ab-Preis der Modellreihe)",
+      "suchbegriff": "AirPods Pro 3",
+      "url": "https://www.apple.com/de/shop/buy-airpods/airpods-pro-3"
+    },
+    {
+      "id": "seite:coolblue:tablet",
+      "shop": "Coolblue",
+      "titel": "Samsung Galaxy Tab S10 FE 128GB WLAN (Tablet)",
+      "suchbegriff": "Samsung Galaxy Tab S10 FE 128GB",
+      "url": "https://www.coolblue.de/produkt/961311/samsung-galaxy-tab-s10-fe-10-9-zoll-128gb-wi-fi-grau.html"
+    },
+    {
+      "id": "seite:coolblue:switch-2",
+      "shop": "Coolblue",
+      "titel": "Nintendo Switch 2",
+      "suchbegriff": "Nintendo Switch 2 Konsole",
+      "url": "https://www.coolblue.de/produkt/959850/nintendo-switch-2.html"
+    },
+    {
+      "id": "seite:coolblue:jbl-flip-7",
+      "shop": "Coolblue",
+      "titel": "JBL Flip 7",
+      "suchbegriff": "JBL Flip 7",
+      "url": "https://www.coolblue.de/produkt/959873/jbl-flip-7-schwarz.html"
+    },
+    {
+      "id": "seite:coolblue:smartwatch",
+      "shop": "Coolblue",
+      "titel": "Samsung Galaxy Watch8 44mm (Smartwatch)",
+      "suchbegriff": "Samsung Galaxy Watch8 44mm",
+      "url": "https://www.coolblue.de/produkt/966435/samsung-galaxy-watch8-dunkelgrau-44-mm.html"
+    },
+    {
+      "id": "seite:tink:kindle",
+      "shop": "tink.de",
+      "titel": "Amazon Kindle Paperwhite 16GB (2024)",
+      "suchbegriff": "Kindle Paperwhite 16GB",
+      "url": "https://www.tink.de/p/amazon-kindle-paperwhite-16-gb"
+    },
+    {
+      "id": "seite:coolblue:beamer",
+      "shop": "Coolblue",
+      "titel": "XGIMI MoGo 2 Pro (Beamer)",
+      "suchbegriff": "XGIMI MoGo 2 Pro",
+      "url": "https://www.coolblue.de/produkt/970194/xgimi-mogo-2-pro-bundle-gtv.html"
+    },
+    {
+      "id": "seite:coolblue:saugroboter",
+      "shop": "Coolblue",
+      "titel": "Ecovacs Deebot T50 Omni Gen 3 (Saugroboter)",
+      "suchbegriff": "Ecovacs T50 Omni",
+      "url": "https://www.coolblue.de/produkt/978085/ecovacs-t50-omni-gen-3.html"
+    },
+    {
+      "id": "seite:coolblue:dji-neo-2",
+      "shop": "Coolblue",
+      "titel": "DJI Neo 2 (Drohne)",
+      "suchbegriff": "DJI Neo 2",
+      "url": "https://www.coolblue.de/produkt/971928/dji-neo-2.html"
     }
   ]
 }

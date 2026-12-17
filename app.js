@@ -131,7 +131,7 @@ function render() {
   $("liste").hidden = treffer.length === 0;
   $("hinweis").textContent = treffer.length
     ? `${treffer.length} Angebote${treffer.length > 300 ? " (erste 300 angezeigt)" : ""}`
-    : "Keine Treffer. Es lassen sich nur Artikel finden, die in config/suchbegriffe.json beobachtet werden.";
+    : "Keine Treffer. Es lassen sich nur Artikel finden, die in config/suchbegriffe.json oder config/produkte.json beobachtet werden.";
 }
 
 async function init() {

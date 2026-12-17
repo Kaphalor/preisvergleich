@@ -36,7 +36,7 @@ export async function aktiveFeeds() {
   return (await ladeConfig()).filter((f) => process.env[`FEED_URL_${f.name.toUpperCase()}`]);
 }
 
-// Gibt alle Feed-Produkte zurück, die zu einem Suchbegriff passen.
+// Gibt alle Feed-Produkte zurück, die zu einem Suchbegriff passen (begriffe: [{ begriff, minPreis }]).
 export async function ladeFeed(feed, begriffe) {
   const res = await fetch(process.env[`FEED_URL_${feed.name.toUpperCase()}`]);
   if (!res.ok) throw new Error(`Feed ${feed.name}: HTTP ${res.status}`);
@@ -47,10 +47,11 @@ export async function ladeFeed(feed, begriffe) {
   for (const z of zeilen) {
     const titel = z[idx.titel];
     if (!titel) continue;
-    const treffer = begriffe.find((b) => b.toLowerCase().split(/\s+/).every((w) => titel.toLowerCase().includes(w)));
-    if (!treffer) continue;
     const preis = Number(String(z[idx.preis]).replace(",", "."));
     if (!Number.isFinite(preis)) continue;
+    const treffer = begriffe.find(({ begriff, minPreis }) =>
+      preis >= (minPreis ?? 0) && begriff.toLowerCase().split(/\s+/).every((w) => titel.toLowerCase().includes(w)));
+    if (!treffer) continue;
     const versand = idx.versand >= 0 && z[idx.versand] !== "" ? Number(String(z[idx.versand]).replace(",", ".")) : null;
     ergebnis.push({
       id: `${feed.name}:${z[idx.id] ?? titel}`,
@@ -60,7 +61,7 @@ export async function ladeFeed(feed, begriffe) {
       versand: Number.isFinite(versand) ? versand : null,
       url: z[idx.url],
       ean: idx.ean >= 0 ? z[idx.ean] || null : null,
-      suchbegriff: treffer,
+      suchbegriff: treffer.begriff,
     });
   }
   return ergebnis;
