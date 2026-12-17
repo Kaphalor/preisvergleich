@@ -6,6 +6,8 @@ import * as seiten from "./connectors/seiten.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(await readFile(new URL("config/suchbegriffe.json", root), "utf8"));
+// Ein Suchbegriff ist ein Text oder { begriff, minPreis }. minPreis filtert Zubehör (Hüllen, Kabel) aus.
+const suchen = cfg.suchbegriffe.map((s) => (typeof s === "string" ? { begriff: s } : s));
 const jetzt = new Date().toISOString();
 const neu = [];
 const fehler = [];
@@ -16,18 +18,19 @@ async function versuche(label, fn) {
 }
 
 if (ebay.aktiv()) {
-  for (const b of cfg.suchbegriffe) {
-    await versuche(`eBay "${b}"`, async () =>
-      (await ebay.suche(b, cfg.maxProSuche ?? 20)).map((a) => ({ ...a, suchbegriff: b })));
+  for (const { begriff, minPreis } of suchen) {
+    await versuche(`eBay "${begriff}"`, async () =>
+      (await ebay.suche(begriff, cfg.maxProSuche ?? 20, minPreis)).map((a) => ({ ...a, suchbegriff: begriff })));
   }
 } else console.log("eBay übersprungen (EBAY_CLIENT_ID/SECRET fehlen)");
 
 for (const f of await feed.aktiveFeeds()) {
-  await versuche(`Feed ${f.name}`, () => feed.ladeFeed(f, cfg.suchbegriffe));
+  await versuche(`Feed ${f.name}`, () => feed.ladeFeed(f, suchen));
 }
 
 for (const s of await seiten.ladeWatchlist()) {
-  await versuche(`Seite ${s.shop}`, async () => [await seiten.ladeSeite(s)]);
+  await versuche(`Seite ${s.shop} (${s.id})`, async () => [await seiten.ladeSeite(s)]);
+  await new Promise((r) => setTimeout(r, 1000)); // Shops nicht im Sekundentakt abfragen
 }
 
 // Alte Daten laden: fällt eine Quelle aus, bleiben deren letzte Angebote (mit altem Stand) erhalten.
