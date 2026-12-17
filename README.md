@@ -4,6 +4,8 @@ Statische Seite (nur HTML, CSS, JS) mit Suche und Preisliste. Die Preise holt al
 ein GitHub-Actions-Workflow (`scripts/update.mjs`, Node) und schreibt sie nach `data/preise.json`.
 Die Seite liest nur diese Datei.
 
+Aufbau, Datenformat und bekannte Probleme: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md).
+
 **Wichtig:** Die Suche filtert die bereits abgerufenen Angebote. Gefunden wird, was in
 `config/suchbegriffe.json` steht. Einen neuen Artikel nimmst du dort auf; er erscheint nach dem
 nächsten Lauf (oder sofort nach manuellem Start des Workflows).
