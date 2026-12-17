@@ -17,7 +17,7 @@ nächsten Lauf (oder sofort nach manuellem Start des Workflows).
 2. Settings → Pages → Source: **GitHub Actions**.
 3. Settings → Secrets and variables → Actions → Secrets anlegen:
    - `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` (Keys aus dem eBay Developer Program, Production)
-   - `FEED_URL_MEDIAMARKT` (Awin-Produktfeed-URL als CSV; Spaltennamen in `config/feeds.json` prüfen)
+   - `FEED_URL_MEDIAMARKT` (Awin-Produktfeed-URL, CSV oder CSV.GZ; Standard-Awin-Spalten, Filter in `config/feeds.json`)
 4. Actions → „Preise aktualisieren und veröffentlichen" → Run workflow.
 
 Ohne Secrets läuft der Workflow durch, holt aber nichts (die Demodaten verschwinden dann).
@@ -26,6 +26,12 @@ Ohne Secrets läuft der Workflow durch, holt aber nichts (die Demodaten verschwi
 
     node scripts/update.mjs          # Preise holen (Secrets als Umgebungsvariablen)
     python3 -m http.server 8000      # dann http://localhost:8000
+
+Feed-Import ohne echte Awin-URL testen (die Änderungen in `data/` danach mit `git checkout data/` verwerfen):
+
+    node scripts/beispiel-feed.mjs   # schreibt beispiel/awin-beispiel.csv.gz (20 Beispielprodukte)
+    FEED_URL_MEDIAMARKT=beispiel/awin-beispiel.csv.gz node scripts/update.mjs
+    node --test tests/               # automatische Tests des Feed-Connectors
 
 ## Produktseiten ohne API-Key (Watchlist)
 
