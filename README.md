@@ -32,7 +32,7 @@ Ohne Secrets läuft der Workflow durch, holt aber nichts (die Demodaten verschwi
 `config/produkte.json` listet einzelne Produktseiten. `scripts/connectors/seiten.mjs` liest den
 Preis per JSON-LD bzw. Meta-Tags (ein normaler GET pro Seite, kein Umgehen von Bot-Schutz).
 Shops mit Bot-Schutz (z. B. Expert4House, Alza.de: HTTP 403) und alle Vergleichsseiten stehen in
-`config/links.json` und erscheinen als Links unter der Tabelle. Neue Seiten vorher prüfen:
+`config/links.json` und erscheinen als Links unter der Geräteliste. Neue Seiten vorher prüfen:
 `node scripts/pruefe-seiten.mjs` (oder der Workflow „Watchlist prüfen“, der bei jeder Änderung an
 `config/produkte.json` auf einem anderen Branch als `bau` läuft). Von den GitHub-Servern aus kann
 ein Shop trotzdem blocken; dann bleibt der letzte Preis stehen.

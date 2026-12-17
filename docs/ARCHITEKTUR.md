@@ -26,7 +26,7 @@ config/links.json ────────────────────�
 
 | Pfad | Zweck |
 |---|---|
-| `index.html`, `app.js`, `style.css` | Oberfläche: Suchfeld, Shop-Filter, Sortierung, Tabelle, Linkliste. Hell/Dunkel per `prefers-color-scheme`, mobil als Kartenansicht. |
+| `index.html`, `app.js`, `style.css` | Oberfläche (dunkel): Suchfeld, Kennzahlen, Filterleiste, Geräteliste oder Watchlist-Tabelle, Detailansicht je Gerät, Linkliste. |
 | `scripts/update.mjs` | Orchestriert den Abruf, führt neue und alte Angebote zusammen, pflegt den Verlauf. |
 | `scripts/connectors/ebay.mjs` | eBay Browse API (Marktplatz `EBAY_DE`, nur Sofortkauf, nur EUR). |
 | `scripts/connectors/feed.mjs` | Generischer CSV-Feed mit eigenem CSV-Parser; Spaltenzuordnung aus `config/feeds.json`. |
@@ -82,6 +82,9 @@ config/links.json ────────────────────�
       "suchbegriff": "TRV-ZBT",            // wird bei der Suche im Browser mit durchsucht
       "ean": null,                         // nur eBay/Feeds
       "verfuegbar": null,                  // nur Seiten: true/false/null
+      "bild": "https://…",                 // Produktbild (https) oder null; Seiten: JSON-LD image bzw. og:image,
+                                           // eBay: image.imageUrl, Feeds: Spalte "bild"; Seiten können es in
+                                           // config/produkte.json per "bild" fest vorgeben
       "stand": "2026-12-17T17:54:18.480Z"  // letzter erfolgreicher Abruf dieses Angebots
     }
   ]
@@ -98,18 +101,30 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
 
 - Lädt `data/preise.json` (mit `cache: "no-cache"`) und optional `data/verlauf.json` und
   `config/links.json`.
-- Suche: alle eingegebenen Wörter müssen in `titel` oder `suchbegriff` vorkommen. Gesucht wird nur
-  in bereits abgerufenen Angeboten, nicht live bei den Shops.
-- Filter nach Shop, Sortierung nach Gesamtpreis (Preis + Versand), Artikelpreis oder Aktualität.
-- Das günstigste **lieferbare** Angebot nach Gesamtpreis wird grün markiert. Angezeigt werden
-  höchstens 300 Zeilen.
-- Spalte „Verlauf“: kleine Stufenkurve und Tiefstpreis aus `data/verlauf.json`, Tooltip mit allen
-  Preisänderungen.
-- Linkliste unter der Tabelle: Einträge aus `config/links.json`, deren `suchbegriff` oder `name`
-  zur Eingabe passt (nur bei nicht leerer Suche).
+- Angebote werden nach `suchbegriff` zu **Geräten** gruppiert (ohne Suchbegriff: nach `titel`).
+  Name eines Geräts: kürzester Titel einer Watchlist-Seite, sonst der Suchbegriff. Bild: erstes
+  Angebot mit `bild`.
+- Kennzahlen oben: Geräte, Angebote, Shops und größte Ersparnis (teuerstes minus günstigstes
+  lieferbares Angebot eines Geräts).
+- Suche: alle eingegebenen Wörter müssen im Suchbegriff oder in einem Angebotstitel des Geräts
+  vorkommen. Gesucht wird nur in bereits abgerufenen Angeboten, nicht live bei den Shops.
+- Filterleiste: Shops (an/aus), Höchstpreis (Bestpreis des Geräts), nur lieferbar, nur Geräte mit
+  mindestens einer Preisänderung. Auf dem Handy ist sie eingeklappt.
+- Sortierung: bester Preis (Gesamtpreis = Preis + Versand), größte Ersparnis, Name, zuletzt geändert.
+- Zwei Ansichten (Wahl bleibt im `localStorage`): **Liste** mit Preis-Kacheln je Shop und
+  **Watchlist**, eine nach Gerät gruppierte Tabelle mit Differenz zum Bestpreis und Mini-Verlauf.
+- Bestpreis ist immer das günstigste **lieferbare** Angebot; nicht lieferbare sind durchgestrichen.
+- **Detailansicht** (`#geraet=<suchbegriff>`, verlinkbar): großes Bild, Bestpreis, Tiefst- und
+  Höchstpreis, Preisverlauf aller Shops als Stufenlinien und Tabelle aller Angebote.
+- Höchstens 200 Geräte werden angezeigt.
+- Linkliste unten: Einträge aus `config/links.json`, deren `suchbegriff` oder `name` zur Eingabe
+  passt (nur bei nicht leerer Suche).
 - `?q=…` in der URL füllt das Suchfeld vor, z. B. `…/?q=TRV-ZBT`.
-- Links werden nur übernommen, wenn sie mit `http://` oder `https://` beginnen; Texte werden per
-  `textContent` gesetzt (kein HTML aus den Daten).
+- Links werden nur übernommen, wenn sie mit `http://` oder `https://` beginnen, Bilder nur mit
+  `https://` (ohne Referrer, bei Ladefehler Platzhalter); Texte werden per `textContent` gesetzt
+  (kein HTML aus den Daten).
+- Keine externen Schriften oder Skripte: Inter wird nur genutzt, wenn sie installiert ist, sonst die
+  Systemschrift.
 
 ## Workflow (`.github/workflows/update.yml`)
 

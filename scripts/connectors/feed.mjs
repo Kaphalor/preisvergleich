@@ -61,6 +61,7 @@ export async function ladeFeed(feed, begriffe) {
       versand: Number.isFinite(versand) ? versand : null,
       url: z[idx.url],
       ean: idx.ean >= 0 ? z[idx.ean] || null : null,
+      bild: idx.bild >= 0 ? z[idx.bild] || null : null,
       suchbegriff: treffer.begriff,
     });
   }
