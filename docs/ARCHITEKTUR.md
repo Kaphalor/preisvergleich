@@ -17,7 +17,7 @@ Das Projekt hat zwei Hälften, die nur über JSON-Dateien im Repo miteinander re
 config/*.json ──► scripts/update.mjs ──► data/preise.json ──► app.js (Browser)
                     │  connectors/          data/verlauf.json
                     ├─ ebay.mjs   (eBay Browse API, Secrets)
-                    ├─ feed.mjs   (CSV-Produktfeeds, z. B. Awin, Secrets)
+                    ├─ feed.mjs   (Awin-Produktfeeds CSV/CSV.GZ, gestreamt, Secrets)
                     └─ seiten.mjs (einzelne Produktseiten, JSON-LD/Meta-Tags, ohne Key)
 config/links.json ─────────────────────────────────────────► app.js (Linkliste unter der Tabelle)
 ```
@@ -29,10 +29,12 @@ config/links.json ────────────────────�
 | `index.html`, `app.js`, `style.css` | Oberfläche (dunkel): Suchfeld, Kennzahlen, Filterleiste, Geräteliste oder Watchlist-Tabelle, Detailansicht je Gerät, Linkliste. |
 | `scripts/update.mjs` | Orchestriert den Abruf, führt neue und alte Angebote zusammen, pflegt den Verlauf. |
 | `scripts/connectors/ebay.mjs` | eBay Browse API (Marktplatz `EBAY_DE`, nur Sofortkauf, nur EUR). |
-| `scripts/connectors/feed.mjs` | Generischer CSV-Feed mit eigenem CSV-Parser; Spaltenzuordnung aus `config/feeds.json`. |
+| `scripts/connectors/feed.mjs` | Awin-Produktfeeds (CSV oder CSV.GZ): Stream-Download, gzip, CSV-Parser, Mapping der Awin-Standardspalten, Filter aus `config/feeds.json`. |
+| `scripts/beispiel-feed.mjs` | Erzeugt einen Beispiel-Feed (CSV.GZ, 20 erfundene Elektronikprodukte) für lokale Tests. Läuft nie automatisch. |
+| `tests/feed.test.mjs` | Tests für den Feed-Connector (`node --test tests/`). |
 | `scripts/connectors/seiten.mjs` | Liest den Preis einer Produktseite aus JSON-LD (`Product.offers`) oder Meta-Tags (`product:price:amount`, `og:price:amount`). |
 | `config/suchbegriffe.json` | Suchbegriffe für eBay und Feeds: Text oder `{ "begriff", "minPreis" }`; `maxProSuche` (Standard 20). |
-| `config/feeds.json` | Feed-Definitionen (Name, Shop, Trennzeichen, Spaltennamen). |
+| `config/feeds.json` | Feed-Definitionen (Name, Shop, Trennzeichen, optional abweichende Spalten, Filter). |
 | `config/produkte.json` | Watchlist einzelner Produktseiten für `seiten.mjs`. |
 | `scripts/pruefe-seiten.mjs` | Prüft, ob sich auf Produktseiten ein Preis auslesen lässt (ohne etwas zu schreiben). |
 | `.github/workflows/pruefe-seiten.yml` | Führt die Prüfung bei Änderungen an `config/produkte.json` außerhalb von `bau` oder per Hand aus. |
@@ -48,16 +50,18 @@ config/links.json ────────────────────�
    Suchbegriff, nur Neuware zum Sofortkauf in EUR, ab `minPreis` (falls gesetzt, damit Hüllen und
    anderes Zubehör nicht als günstigstes Gerät erscheinen). Das OAuth-Token wird pro Lauf einmal geholt.
 3. **Feeds**: aktiv ist jeder Eintrag aus `config/feeds.json`, für den `FEED_URL_<NAME>` gesetzt
-   ist (`<NAME>` = `name` in Großbuchstaben). Ein Feed-Produkt wird übernommen, wenn **alle Wörter**
-   eines Suchbegriffs im Titel vorkommen (ohne Groß-/Kleinschreibung) und der Preis mindestens
-   `minPreis` beträgt; es zählt der erste passende Begriff.
+   ist (`<NAME>` = `name` in Großbuchstaben; für lokale Tests darf es auch ein Dateipfad sein).
+   Details unter „Awin-Feeds“.
 4. **Seiten**: jede Seite aus `config/produkte.json` mit einem einfachen GET (Timeout 20 s, eigener
    User-Agent, 1 s Pause zwischen zwei Seiten). Bei Captcha, 403 oder fehlendem Preis schlägt nur diese Quelle fehl. Ein Preis in
    anderer Währung als EUR wird verworfen.
 5. Jede Quelle läuft in `versuche()`: Fehler werden gesammelt, der Lauf geht weiter.
-6. **Zusammenführen**: alte Angebote aus `data/preise.json` bleiben erhalten, solange ihr `stand`
-   jünger als **14 Tage** ist. Neue Angebote überschreiben alte mit gleicher `id` und bekommen den
-   aktuellen Zeitstempel. So bleibt bei einem Ausfall der letzte bekannte Preis stehen.
+6. **Zusammenführen (Upsert nach `id`)**: alte Angebote aus `data/preise.json` bleiben erhalten,
+   solange ihr `stand` jünger als **14 Tage** ist. Neue Angebote überschreiben alte mit gleicher `id`
+   (Preis, Versand, Verfügbarkeit usw.) und bekommen den aktuellen Zeitstempel in `stand`
+   (entspricht `last_updated_at`). So bleibt bei einem Ausfall der letzte bekannte Preis stehen.
+   Ausnahme Feeds: wurde ein Feed vollständig gelesen, ersetzt das Ergebnis alle alten Angebote
+   dieses Feeds. Ausgelistete oder ausgefilterte Produkte verschwinden dann sofort.
    IDs mit Präfix `demo:` werden verworfen (Überbleibsel der Demodaten).
 7. **Verlauf**: für jedes neu abgerufene Angebot wird ein Punkt `{t, preis}` angehängt, aber nur,
    wenn sich der Preis gegenüber dem letzten Punkt geändert hat. Danach werden Einträge für Angebote,
@@ -81,7 +85,10 @@ config/links.json ────────────────────�
       "url": "https://…",
       "suchbegriff": "TRV-ZBT",            // wird bei der Suche im Browser mit durchsucht
       "ean": null,                         // nur eBay/Feeds
-      "verfuegbar": null,                  // nur Seiten: true/false/null
+      "verfuegbar": null,                  // Seiten und Feeds: true/false/null
+      "marke": "Samsung",                  // nur Feeds (brand_name)
+      "uvp": 999,                          // nur Feeds (rrp_price), EUR oder null
+      "kategorie": "Handys > Smartphones", // nur Feeds (merchant_category)
       "bild": "https://…",                 // Produktbild (https) oder null; Seiten: JSON-LD image bzw. og:image,
                                            // eBay: image.imageUrl, Feeds: Spalte "bild"; Seiten können es in
                                            // config/produkte.json per "bild" fest vorgeben
@@ -96,6 +103,44 @@ config/links.json ────────────────────�
 Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, den setzt
 `update.mjs`). Für Such-Connectoren wie eBay ist die Schnittstelle `aktiv()` und
 `suche(begriff, limit)`; der Aufruf muss zusätzlich in `update.mjs` eingetragen werden.
+
+## Awin-Feeds (`scripts/connectors/feed.mjs`)
+
+- **Streaming:** Download per `fetch` als Stream, gzip wird an den ersten zwei Bytes erkannt (`.csv`
+  und `.csv.gz` gehen ohne Einstellung), dann zeilenweiser CSV-Parser (Anführungszeichen, `""`,
+  Zeilenumbrüche in Feldern, BOM). Jede Zeile wird wie bei Pythons `csv.DictReader` zu
+  `{ spalte: wert }`. Im Speicher liegen nur das aktuelle Stück und die Treffer; ein Feed mit
+  500.000 Zeilen (rund 400 MB entpackt) brauchte im Test rund 90 MB RAM. Timeout 15 Minuten.
+- **Mapping** (Awin-Standard, je Feed per `spalten` überschreibbar):
+
+  | Awin-Spalte | Feld |
+  |---|---|
+  | `merchant_product_id` (sonst `ean`) | `id` = `<feedname>:<wert>` |
+  | `ean` | `ean` |
+  | `product_name` | `titel` |
+  | `brand_name` | `marke` |
+  | `store_price`, sonst `search_price` | `preis` |
+  | `rrp_price` | `uvp` |
+  | `delivery_cost` | `versand` |
+  | `in_stock` (1/0, yes/no, true/false, Bestandszahl) | `verfuegbar` |
+  | `merchant_image_url` (nur https) | `bild` |
+  | `aw_deep_link` | `url` |
+  | `merchant_category` | `kategorie` |
+
+  Preise werden in beiden Schreibweisen gelesen (`1299.00`, `1.299,00`). Zeilen ohne Titel, Preis
+  oder ID werden übersprungen. Fehlen die Spalten für Titel oder Preis im Kopf, bricht der Feed mit
+  einer Meldung ab (meist falsches `trenner`).
+- **Filter** (`filter` in `config/feeds.json`): `nurLieferbar` (nur `in_stock` = ja), `minPreis`,
+  `maxPreis` (Artikelpreis in EUR) und `kategorien` (Teiltexte von `merchant_category` ohne
+  Groß-/Kleinschreibung; leer = alle).
+- **Suchbegriffe:** übernommen wird nur, was zusätzlich zu einem Suchbegriff passt (alle Wörter in
+  Marke + Titel, Preis mindestens `minPreis` des Begriffs; es zählt der erste passende). Das hält
+  `data/preise.json` klein, die der Browser komplett lädt.
+- **Keine Duplikate:** steht eine ID mehrfach im Feed, gewinnt der letzte Eintrag; über Läufe hinweg
+  ersetzt `update.mjs` nach `id` (siehe Ablauf, Schritt 6).
+- **Beispiel-Feed:** `node scripts/beispiel-feed.mjs` schreibt `beispiel/awin-beispiel.csv.gz`
+  (ignoriert von Git). Danach `FEED_URL_MEDIAMARKT=beispiel/awin-beispiel.csv.gz node scripts/update.mjs`;
+  die Änderungen in `data/` anschließend mit `git checkout data/` verwerfen.
 
 ## Oberfläche (`app.js`)
 
@@ -170,6 +215,7 @@ Markierung nicht lieferbarer Angebote als günstigstes, fehlende Anzeige und unb
 
 ```sh
 node scripts/update.mjs                # ohne Secrets: nur Watchlist-Seiten
+node --test tests/                     # Tests (Feed-Connector)
 EBAY_CLIENT_ID=… EBAY_CLIENT_SECRET=… node scripts/update.mjs
 python3 -m http.server 8000            # http://localhost:8000
 ```

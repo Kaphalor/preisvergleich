@@ -1,18 +1,15 @@
 {
+  "_hinweis": "Awin-Produktfeeds (CSV oder CSV.GZ). Aktiv wird ein Eintrag, sobald das Secret FEED_URL_<NAME> gesetzt ist. 'spalten' ist optional und überschreibt nur einzelne Awin-Standardspalten (siehe scripts/connectors/feed.mjs, AWIN_SPALTEN). 'filter': nurLieferbar, minPreis, maxPreis (EUR, Artikelpreis), kategorien (Teiltext von merchant_category, leer = alle).",
   "feeds": [
     {
-      "_beispiel": "Eintrag anpassen. Aktiv wird er, sobald das Secret FEED_URL_<NAME> gesetzt ist.",
       "name": "mediamarkt",
       "shop": "MediaMarkt",
       "trenner": ",",
-      "spalten": {
-        "id": "aw_product_id",
-        "titel": "product_name",
-        "preis": "search_price",
-        "versand": "delivery_cost",
-        "url": "aw_deep_link",
-        "ean": "ean",
-        "bild": "merchant_image_url"
+      "filter": {
+        "nurLieferbar": false,
+        "minPreis": null,
+        "maxPreis": null,
+        "kategorien": []
       }
     }
   ]
