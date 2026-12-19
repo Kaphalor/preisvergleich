@@ -24,8 +24,15 @@ if (ebay.aktiv()) {
   }
 } else console.log("eBay übersprungen (EBAY_CLIENT_ID/SECRET fehlen)");
 
+// Ein vollständig gelesener Feed ist maßgeblich: Angebote dieses Feeds, die nicht mehr drin sind
+// (ausgelistet, nicht mehr lieferbar bei nurLieferbar, ausgefiltert), werden unten entfernt.
+const geleseneFeeds = [];
 for (const f of await feed.aktiveFeeds()) {
-  await versuche(`Feed ${f.name}`, () => feed.ladeFeed(f, suchen));
+  await versuche(`Feed ${f.name}`, async () => {
+    const angebote = await feed.ladeFeed(f, suchen);
+    geleseneFeeds.push(`${f.name}:`);
+    return angebote;
+  });
 }
 
 for (const s of await seiten.ladeWatchlist()) {
@@ -37,7 +44,10 @@ for (const s of await seiten.ladeWatchlist()) {
 let alt = { angebote: [] };
 try { alt = JSON.parse(await readFile(new URL("data/preise.json", root), "utf8")); } catch {}
 const grenze = Date.now() - 14 * 864e5;
-const map = new Map(alt.angebote.filter((a) => !a.id.startsWith("demo:") && new Date(a.stand) > grenze).map((a) => [a.id, a]));
+const veraltet = (a) => a.id.startsWith("demo:") || new Date(a.stand) <= grenze || geleseneFeeds.some((p) => a.id.startsWith(p));
+// Upsert nach id: neue Angebote ersetzen alte mit gleicher id (Preis, Versand, Verfügbarkeit …),
+// "stand" ist der Zeitstempel der letzten Aktualisierung (last_updated_at).
+const map = new Map(alt.angebote.filter((a) => !veraltet(a)).map((a) => [a.id, a]));
 for (const a of neu) map.set(a.id, { ...a, stand: jetzt });
 
 const angebote = [...map.values()];
