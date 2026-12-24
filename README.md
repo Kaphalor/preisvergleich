@@ -1,7 +1,8 @@
 # Preisvergleich (privat)
 
-Statische Seite (nur HTML, CSS, JS) mit Suche und Preisliste. Die Preise holt alle 3 Stunden
-ein GitHub-Actions-Workflow (`scripts/update.mjs`, Node) und schreibt sie nach `data/preise.json`.
+Statische Seite (nur HTML, CSS, JS) mit Suche und Preisliste. Die Preise holt ein
+GitHub-Actions-Workflow (`scripts/update.mjs`, Node) und schreibt sie nach `data/preise.json`. Er läuft
+nur nach manuellem Start oder einem Push auf `bau`; der Zeitplan ist abgeschaltet.
 Die Seite liest nur diese Datei.
 
 Aufbau, Datenformat und bekannte Probleme: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md).
