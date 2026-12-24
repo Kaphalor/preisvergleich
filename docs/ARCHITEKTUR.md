@@ -41,7 +41,7 @@ config/links.json ────────────────────�
 | `config/links.json` | Manuelle Links (Shops mit Bot-Schutz, Vergleichsportale), nur Anzeige. |
 | `data/preise.json` | Aktuelle Angebote, wird vom Workflow geschrieben. |
 | `data/verlauf.json` | Preisverlauf je Angebots-ID, wird vom Workflow geschrieben. |
-| `.github/workflows/update.yml` | Zeitplan, Abruf, Commit, Pages-Deployment. |
+| `.github/workflows/update.yml` | Abruf, Commit, Pages-Deployment. |
 
 ## Ablauf eines Abrufs (`scripts/update.mjs`)
 
@@ -173,8 +173,8 @@ Ein neuer Connector muss Objekte in genau diesem Format liefern (ohne `stand`, d
 
 ## Workflow (`.github/workflows/update.yml`)
 
-- Auslöser: Cron `17 */3 * * *` (UTC, alle 3 Stunden), manueller Start, Push auf `bau`.
-  GitHub führt Cron-Läufe oft mit Verspätung aus, teils um mehrere Stunden.
+- Auslöser: manueller Start, Push auf `bau`. Der Zeitplan (Cron `17 */3 * * *`, alle 3 Stunden) ist
+  abgeschaltet und steht auskommentiert im Workflow.
 - Job `update`: Node 22, `node scripts/update.mjs`, dann Commit von `data/` als `preis-bot` mit
   `[skip ci]` und `git push` (bei Ablehnung `git pull --rebase`, bis zu 3 Versuche); danach wird das ganze Repo (`path: .`) als Pages-Artefakt hochgeladen.
 - Job `deploy`: `actions/deploy-pages@v4`.

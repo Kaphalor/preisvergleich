@@ -1,8 +1,9 @@
 name: Preise aktualisieren und veröffentlichen
 
 on:
-  schedule:
-    - cron: "17 */3 * * *"   # alle 3 Stunden
+  # Der Zeitplan ist abgeschaltet. Zum Wiedereinschalten:
+  # schedule:
+  #   - cron: "17 */3 * * *"   # alle 3 Stunden
   workflow_dispatch:
   push:
     branches: [bau]
